@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zampi Pastelaria | Experiência Gourmet 3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#B91C1C',
+                            redDeep: '#680D0D',
+                            redDark: '#881313',
+                            yellow: '#F59E0B',
+                            gold: '#FBBF24',
+                            yellowLight: '#FEF3C7',
+                            cream: '#F8F5F0',
+                            ink: '#181412'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Fraunces', 'serif'],
+                        brand: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            background-color: #F8F5F0;
+            color: #181412;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Textura sutil editorial */
+        .artisan-bg {
+            background-color: #F8F5F0;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(245, 158, 11, 0.06) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(185, 28, 28, 0.05) 0px, transparent 50%),
+                radial-gradient(#d6d3d1 0.6px, transparent 0.6px);
+            background-size: 100% 100%, 100% 100%, 18px 18px;
+        }
+
+        /* Palco 3D */
+        #hero-canvas-container {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            touch-action: pan-y;
+            cursor: grab;
+        }
+        #hero-canvas-container:active {
+            cursor: grabbing;
+        }
+        #hero-canvas-container canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        /* Cartões com profundidade tátil 3D */
+        .card-3d {
+            background: linear-gradient(145deg, #ffffff 0%, #fdfbf7 100%);
+            box-shadow: 
+                0 4px 12px -2px rgba(24, 20, 18, 0.06),
+                0 1px 3px 0 rgba(24, 20, 18, 0.04),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .card-3d:active {
+            transform: scale(0.985) translateY(1px);
+            box-shadow: 0 2px 6px -1px rgba(24, 20, 18, 0.08);
+        }
+
+        /* Card Especial Exclusivo: Monte Seu Pastel */
+        .special-gold-card {
+            background: linear-gradient(135deg, #231715 0%, #451010 55%, #7F1D1D 100%);
+            box-shadow: 
+                0 14px 28px -6px rgba(127, 29, 29, 0.35),
+                0 4px 10px -2px rgba(0, 0, 0, 0.2),
+                inset 0 1px 1px rgba(251, 191, 36, 0.35);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0.4; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pulseCart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .cart-bounce {
+            animation: pulseCart 0.32s ease-in-out;
+        }
+    </style>
+</head>
+<body class="artisan-bg min-h-screen pb-32 select-none">
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4 w-[92%] max-w-sm">
+        <div class="bg-brand-ink/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-brand-yellow/30">
+            <span class="w-6 h-6 rounded-full bg-brand-yellow text-brand-ink flex items-center justify-center font-extrabold text-xs shrink-0 shadow-sm">✓</span>
+            <p id="toast-msg" class="text-sm font-semibold leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- Cabeçalho Cinematográfico com Palco 3D Interativo -->
+    <header class="relative bg-gradient-to-b from-brand-redDeep via-brand-red to-[#991B1B] text-white overflow-hidden shadow-2xl rounded-b-[2rem]">
+        <!-- Iluminação ambiente -->
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-brand-yellow/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-16 bottom-10 w-56 h-56 rounded-full bg-black/35 blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-lg mx-auto px-5 pt-6 pb-2 relative z-10">
+            <!-- Selo Oficial de Tradição -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="inline-flex items-center bg-black/35 backdrop-blur-xs border border-brand-yellow/40 px-3 py-1 rounded-full shadow-sm">
+                    <span class="text-[10.5px] font-bold tracking-wide uppercase text-brand-gold">
+                        Mais de 10 anos de experiência com pastéis gourmet
+                    </span>
+                </div>
+            </div>
+
+            <!-- Título Principal & Selo Feito na Hora -->
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <h1 class="font-brand text-3xl sm:text-4xl font-black tracking-tight leading-tight text-white drop-shadow-sm">
+                        Zampi Pastelaria
+                    </h1>
+                    <p class="text-xs font-semibold tracking-widest uppercase text-brand-gold/90 mt-1">
+                        Tradição &amp; Sabor Artesanal
+                    </p>
+                </div>
+
+                <div class="text-right shrink-0">
+                    <span class="inline-flex items-center bg-brand-gold text-brand-ink text-[11px] font-black px-3 py-1.5 rounded-xl shadow-lg uppercase tracking-wider">
+                        Feito na Hora
+                    </span>
+                    <p class="text-[11px] text-white/85 mt-1.5 font-semibold">Entrega fixa: R$ 5,00</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Palco 3D Interativo (Three.js) -->
+        <div class="max-w-lg mx-auto relative z-10">
+            <div id="hero-canvas-container">
+                <!-- Canvas 3D renderizado aqui -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Busca e Navegação por Categorias (Sticky) -->
+    <nav class="sticky top-0 z-30 bg-brand-cream/95 backdrop-blur-lg border-b border-stone-200/90 shadow-xs">
+        <div class="max-w-lg mx-auto px-4 pt-3 pb-2.5">
+            <!-- Campo de Busca -->
+            <div class="relative mb-2.5">
+                <input type="text" id="searchInput" placeholder="Buscar por sabor, número ou ingrediente..." 
+                    class="w-full bg-white border border-stone-300/90 text-stone-900 text-sm rounded-2xl pl-10 pr-9 py-2.5 shadow-2xs focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/15 transition-all placeholder:text-stone-400">
+                <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-800 p-1 font-bold text-xs">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Abas de Categorias -->
+            <div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal do Cardápio -->
+    <main class="max-w-lg mx-auto px-4 pt-5 space-y-8" id="menuContainer">
+        <!-- Renderizado via JavaScript -->
+    </main>
+
+    <!-- Rodapé Institucional -->
+    <footer class="max-w-lg mx-auto px-5 mt-14 mb-6 text-center text-stone-500 text-xs space-y-1.5">
+        <div class="inline-block w-10 h-1 bg-brand-yellow rounded-full mb-1"></div>
+        <p class="font-display font-black text-stone-800 text-base">Zampi Pastelaria</p>
+        <p class="font-medium text-stone-600">Mais de 10 anos de experiência com pastéis gourmet</p>
+        <p class="text-[11px] text-stone-400 pt-1">Pastéis feitos na hora • Entrega taxa fixa de R$ 5,00</p>
+    </footer>
+
+    <!-- Barra Flutuante Inferior da Sacolinha -->
+    <div id="floatingCartBar" class="fixed bottom-0 left-0 right-0 z-40 p-3.5 bg-gradient-to-t from-brand-cream via-brand-cream/95 to-transparent pointer-events-none transition-transform duration-300 translate-y-full">
+        <div class="max-w-lg mx-auto pointer-events-auto">
+            <button onclick="openCartModal()" id="openCartBtn" class="w-full bg-gradient-to-r from-brand-redDark to-brand-red hover:brightness-110 active:scale-[0.99] text-white rounded-2xl p-3.5 shadow-2xl shadow-brand-red/30 flex items-center justify-between transition-all border border-white/15">
+                <div class="flex items-center gap-3">
+                    <div class="bg-brand-gold text-brand-ink font-black w-10 h-10 rounded-xl flex items-center justify-center text-base shadow-inner">
+                        <span id="cartBadgeCount">0</span>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-[11px] text-white/80 font-semibold uppercase tracking-wider">Ver Sacolinha</p>
+                        <p class="text-sm font-extrabold tracking-tight">Finalizar Pedido</p>
+                    </div>
+                </div>
+                <div class="text-right flex items-center gap-2.5">
+                    <div>
+                        <span class="block text-[10px] uppercase tracking-wider text-brand-gold font-bold">Total c/ entrega</span>
+                        <span id="cartBarTotal" class="font-display font-black text-lg text-white">R$ 0,00</span>
+                    </div>
+                    <div class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                    </div>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 1: Detalhes do Pastel & Observação Individual -->
+    <div id="itemModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/65 backdrop-blur-xs transition-opacity" onclick="closeItemModal()"></div>
+        <div class="absolute bottom-0 left-0 right-0 max-w-lg mx-auto bg-white rounded-t-3xl shadow-2xl animate-slide-up overflow-hidden">
+            <div class="w-12 h-1.5 bg-stone-300 rounded-full mx-auto mt-3"></div>
+            
+            <div class="p-5">
+                <div class="flex justify-between items-start gap-3">
+                    <div>
+                        <span id="modalItemCategory" class="text-[11px] font-extrabold uppercase tracking-wider text-brand-red bg-red-50 border border-red-100 px-2.5 py-0.5 rounded-md">Categoria</span>
+                        <h3 id="modalItemName" class="font-display text-2xl font-black text-stone-900 mt-1.5 leading-tight">Nome do Pastel</h3>
+                    </div>
+                    <div class="bg-brand-yellowLight border border-brand-yellow/50 px-3.5 py-2 rounded-2xl text-right shrink-0 shadow-2xs">
+                        <span class="block text-[10px] font-extrabold text-amber-800 uppercase">Unitário</span>
+                        <span id="modalItemUnitPrice" class="font-display font-black text-lg text-brand-red">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <p id="modalItemDesc" class="text-stone-600 text-sm mt-2.5 leading-relaxed">Descrição dos ingredientes.</p>
+
+                <!-- Campo de Observação do Item -->
+                <div class="mt-5">
+                    <label for="itemObsInput" class="block text-xs font-extrabold uppercase tracking-wider text-stone-700 mb-1.5">
+                        Alguma observação neste pastel? <span class="text-stone-400 font-normal normal-case">(Opcional)</span>
+                    </label>
+                    <textarea id="itemObsInput" rows="2" placeholder="Ex: Tirar azeitona, cortar ao meio, bem recheado..." 
+                        class="w-full bg-stone-50 border border-stone-300 rounded-2xl p-3 text-sm text-stone-800 focus:outline-none focus:border-brand-red focus:bg-white transition-all"></textarea>
+                </div>
+
+                <!-- Controle de Quantidade e Botão Adicionar -->
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="flex items-center bg-stone-100 border border-stone-200 rounded-2xl p-1">
+                        <button type="button" onclick="changeModalQty(-1)" class="w-11 h-11 rounded-xl bg-white text-stone-800 font-black text-lg shadow-xs active:scale-95 flex items-center justify-center">−</button>
+                        <span id="modalItemQty" class="w-10 text-center font-black text-base text-stone-900">1</span>
+                        <button type="button" onclick="changeModalQty(1)" class="w-11 h-11 rounded-xl bg-white text-brand-red font-black text-lg shadow-xs active:scale-95 flex items-center justify-center">+</button>
+                    </div>
+
+                    <button type="button" onclick="confirmAddItem()" class="flex-1 bg-brand-red hover:bg-brand-redDark active:scale-[0.98] text-white font-extrabold py-4 px-4 rounded-2xl shadow-lg shadow-brand-red/25 flex items-center justify-between transition-all">
+                        <span>Adicionar</span>
+                        <span id="modalItemSubtotalBtn" class="bg-black/25 px-3 py-1 rounded-xl text-brand-gold font-display font-black">R$ 0,00</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Monte Seu Pastel (Especial Exclusivo - R$ 19,50) -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-xs" onclick="closeCustomModal()"></div>
+        <div class="absolute bottom-0 left-0 right-0 max-w-lg mx-auto bg-white rounded-t-3xl shadow-2xl animate-slide-up max-h-[92vh] flex flex-col">
+            <div class="w-12 h-1.5 bg-stone-300 rounded-full mx-auto mt-3 shrink-0"></div>
+
+            <!-- Cabeçalho do Modal Custom -->
+            <div class="px-5 pt-3 pb-3.5 border-b border-stone-200 flex justify-between items-center shrink-0">
+                <div>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-amber-900 bg-brand-gold px-2.5 py-0.5 rounded-md">Exclusivo • R$ 19,50</span>
+                    <h3 class="font-display text-xl font-black text-stone-900 mt-1">Monte Seu Pastel</h3>
+                </div>
+                <div class="text-right">
+                    <span id="customCounterBadge" class="inline-block bg-brand-ink text-brand-gold text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-xs">
+                        0 / 4 escolhidos
+                    </span>
+                </div>
+            </div>
+
+            <!-- Lista de Ingredientes Rolável -->
+            <div class="p-5 overflow-y-auto space-y-4 flex-1">
+                <p class="text-xs text-stone-700 bg-amber-50/90 p-3.5 rounded-2xl border border-amber-200/80 leading-relaxed">
+                    Escolha <strong>exatamente 4 ingredientes</strong> abaixo para criarmos seu pastel feito na hora por <strong>R$ 19,50</strong>.
+                </p>
+
+                <div id="ingredientsGrid" class="grid grid-cols-2 gap-2.5">
+                    <!-- Gerado via JS -->
+                </div>
+
+                <!-- Observação para o pastel montado -->
+                <div class="pt-2">
+                    <label for="customObsInput" class="block text-xs font-extrabold uppercase tracking-wider text-stone-700 mb-1.5">
+                        Observação <span class="text-stone-400 font-normal normal-case">(Opcional)</span>
+                    </label>
+                    <input type="text" id="customObsInput" placeholder="Ex: Caprichar no orégano, cortar ao meio..." 
+                        class="w-full bg-stone-50 border border-stone-300 rounded-2xl px-3.5 py-3 text-sm text-stone-800 focus:outline-none focus:border-brand-red">
+                </div>
+            </div>
+
+            <!-- Rodapé Fixo do Modal Custom -->
+            <div class="p-4 bg-white border-t border-stone-200 shrink-0 flex gap-3">
+                <button type="button" onclick="closeCustomModal()" class="px-4 py-3.5 rounded-2xl border border-stone-300 text-stone-600 font-bold text-sm">
+                    Cancelar
+                </button>
+                <button type="button" id="confirmCustomBtn" onclick="confirmCustomPastel()" disabled 
+                    class="flex-1 bg-stone-200 text-stone-500 font-extrabold py-3.5 px-4 rounded-2xl transition-all flex items-center justify-center gap-2">
+                    <span>Escolha 4 ingredientes</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Sacolinha, Checkout, PIX e Envio para WhatsApp -->
+    <div id="cartModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-xs" onclick="closeCartModal()"></div>
+        <div class="absolute bottom-0 left-0 right-0 max-w-lg mx-auto bg-brand-cream rounded-t-3xl shadow-2xl animate-slide-up max-h-[93vh] flex flex-col">
+            <div class="w-12 h-1.5 bg-stone-300 rounded-full mx-auto mt-3 shrink-0"></div>
+
+            <!-- Cabeçalho da Sacolinha -->
+            <div class="px-5 pt-3 pb-3.5 bg-brand-cream border-b border-stone-200 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-red text-white flex items-center justify-center shadow-xs">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-black text-stone-900 leading-none">Sua Sacolinha</h3>
+                        <span class="text-[11px] text-stone-500 font-medium">Confira os itens e finalize</span>
+                    </div>
+                </div>
+                <button onclick="closeCartModal()" class="text-stone-500 hover:text-stone-900 bg-stone-200/80 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Corpo Rolável -->
+            <div class="p-5 overflow-y-auto space-y-5 flex-1" id="cartScrollArea">
+                
+                <!-- Lista de Itens na Sacola -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Itens do Pedido</span>
+                        <button onclick="closeCartModal()" class="text-xs font-extrabold text-brand-red hover:underline">+ Adicionar mais pastéis</button>
+                    </div>
+                    <div id="cartItemsList" class="space-y-2.5">
+                        <!-- Itens renderizados aqui -->
+                    </div>
+                </div>
+
+                <!-- Resumo Financeiro Real (Subtotal + R$ 5,00 Entrega = Total Exato) -->
+                <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-2.5">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-400">Resumo de Valores</h4>
+                    <div class="flex justify-between text-sm text-stone-600">
+                        <span>Subtotal dos Pastéis (<span id="summaryQty">0</span> un.)</span>
+                        <span id="summarySubtotal" class="font-bold text-stone-900">R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-stone-600">
+                        <span>Taxa de Entrega</span>
+                        <span class="font-bold text-emerald-700">R$ 5,00</span>
+                    </div>
+                    <div class="pt-3 border-t border-dashed border-stone-300 flex justify-between items-center">
+                        <span class="font-extrabold text-stone-900 text-base">Valor Total</span>
+                        <span id="summaryGrandTotal" class="font-display font-black text-2xl text-brand-red">R$ 5,00</span>
+                    </div>
+                </div>
+
+                <!-- Formulário de Entrega -->
+                <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-3.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-gold text-brand-ink font-black text-xs flex items-center justify-center">1</span>
+                        <h4 class="font-extrabold text-stone-900 text-sm">Dados para Entrega</h4>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Seu Nome Completo *</label>
+                        <input type="text" id="customerName" placeholder="Digite seu nome..." 
+                            class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-brand-red focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Endereço Completo (Rua, Número e Bairro) *</label>
+                        <input type="text" id="customerAddress" placeholder="Ex: Rua das Flores, 123 - Centro" 
+                            class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-brand-red focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Ponto de Referência <span class="text-stone-400 font-normal">(Opcional)</span></label>
+                        <input type="text" id="customerReference" placeholder="Ex: Próximo ao mercado, portão branco..." 
+                            class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-brand-red focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Observação Geral do Pedido <span class="text-stone-400 font-normal">(Opcional)</span></label>
+                        <textarea id="orderGeneralObs" rows="2" placeholder="Ex: Mandar sachês de maionese e ketchup, interfone não funciona..." 
+                            class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-sm text-stone-900 focus:outline-none focus:border-brand-red focus:bg-white"></textarea>
+                    </div>
+                </div>
+
+                <!-- Bloco de Pagamento via PIX -->
+                <div class="bg-amber-50/95 rounded-2xl p-4 border-2 border-brand-yellow/70 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-brand-red text-white font-black text-xs flex items-center justify-center">2</span>
+                            <h4 class="font-extrabold text-stone-900 text-sm">Pagamento via PIX</h4>
+                        </div>
+                        <span class="text-[10px] font-black uppercase bg-brand-gold text-brand-ink px-2 py-0.5 rounded">Chave CPF</span>
+                    </div>
+
+                    <p class="text-xs text-stone-700 leading-relaxed">
+                        Valor total já com a entrega: <strong id="pixTotalHighlight" class="text-brand-red text-sm">R$ 0,00</strong>. Copie a chave PIX abaixo para agilizar seu pedido:
+                    </p>
+
+                    <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
+                        <div class="pl-1">
+                            <span class="block text-[10px] text-stone-400 font-bold uppercase">Chave PIX Zampi Pastelaria</span>
+                            <span id="pixKeyText" class="font-mono font-black text-base text-stone-900 tracking-wide">34865024840</span>
+                        </div>
+                        <button type="button" onclick="copyPixKey()" class="bg-brand-gold hover:bg-amber-400 active:scale-95 text-brand-ink font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-xs transition-all flex items-center gap-1.5 shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            Copiar PIX
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Botão Finalizar Pedido -->
+            <div class="p-4 bg-white border-t border-stone-200 shrink-0">
+                <button type="button" onclick="finalizeOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold py-4 px-5 rounded-2xl shadow-xl shadow-emerald-600/25 flex items-center justify-center gap-2.5 text-base transition-all">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    <span>Fazer Pedido no WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // TEXTURA PROCEDURAL DE MASSA FRITA CROCANTE PARA O PASTEL 3D
+        // =========================================================================
+        function createFriedDoughTextures() {
+            const size = 512;
+            const colorCanvas = document.createElement("canvas");
+            colorCanvas.width = size;
+            colorCanvas.height = size;
+            const cCtx = colorCanvas.getContext("2d");
+
+            const bumpCanvas = document.createElement("canvas");
+            bumpCanvas.width = size;
+            bumpCanvas.height = size;
+            const bCtx = bumpCanvas.getContext("2d");
+
+            // Base dourada natural da massa frita
+            cCtx.fillStyle = "#e39822";
+            cCtx.fillRect(0, 0, size, size);
+
+            bCtx.fillStyle = "#808080";
+            bCtx.fillRect(0, 0, size, size);
+
+            // Granulação fina da farinha e micro-bolhas de fritura
+            for (let i = 0; i < 3200; i++) {
+                const x = Math.random() * size;
+                const y = Math.random() * size;
+                const r = 0.6 + Math.random() * 2.2;
+                const isLight = Math.random() > 0.45;
+                cCtx.fillStyle = isLight ? "rgba(253, 224, 138, 0.16)" : "rgba(180, 95, 12, 0.14)";
+                cCtx.beginPath();
+                cCtx.arc(x, y, r, 0, Math.PI * 2);
+                cCtx.fill();
+
+                bCtx.fillStyle = isLight ? "rgba(215, 215, 215, 0.22)" : "rgba(55, 55, 55, 0.2)";
+                bCtx.beginPath();
+                bCtx.arc(x, y, r, 0, Math.PI * 2);
+                bCtx.fill();
+            }
+
+            // Bolhas médias características de pastel frito na hora
+            for (let i = 0; i < 220; i++) {
+                const x = Math.random() * size;
+                const y = Math.random() * size;
+                const r = 3 + Math.random() * 9;
+
+                const grad = cCtx.createRadialGradient(x - r * 0.25, y - r * 0.25, r * 0.1, x, y, r);
+                grad.addColorStop(0, "rgba(255, 232, 163, 0.65)");
+                grad.addColorStop(0.65, "rgba(224, 145, 25, 0.35)");
+                grad.addColorStop(1, "rgba(161, 78, 8, 0.38)");
+                cCtx.fillStyle = grad;
+                cCtx.beginPath();
+                cCtx.arc(x, y, r, 0, Math.PI * 2);
+                cCtx.fill();
+
+                const bGrad = bCtx.createRadialGradient(x, y, 0, x, y, r);
+                bGrad.addColorStop(0, "rgba(255, 255, 255, 0.85)");
+                bGrad.addColorStop(0.75, "rgba(160, 160, 160, 0.4)");
+                bGrad.addColorStop(1, "rgba(90, 90, 90, 0.25)");
+                bCtx.fillStyle = bGrad;
+                bCtx.beginPath();
+                bCtx.arc(x, y, r, 0, Math.PI * 2);
+                bCtx.fill();
+            }
+
+            // Pontos levemente mais tostados da fritura artesanal
+            for (let i = 0; i < 45; i++) {
+                const x = Math.random() * size;
+                const y = Math.random() * size;
+                const r = 2 + Math.random() * 5;
+                cCtx.fillStyle = "rgba(146, 64, 14, 0.24)";
+                cCtx.beginPath();
+                cCtx.arc(x, y, r, 0, Math.PI * 2);
+                cCtx.fill();
+            }
+
+            const colorTex = new THREE.CanvasTexture(colorCanvas);
+            const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+            colorTex.wrapS = colorTex.wrapT = THREE.RepeatWrapping;
+            bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
+
+            return { colorTex, bumpTex };
+        }
+
+        // =========================================================================
+        // PALCO 3D INTERATIVO (THREE.JS) - PASTEL ARTESANAL REALISTA EM 3D
+        // =========================================================================
+        function initHero3D() {
+            const container = document.getElementById("hero-canvas-container");
+            if (!container || typeof THREE === "undefined") return;
+
+            const scene = new THREE.Scene();
+
+            const camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(0, 1.15, 4.95);
+            camera.lookAt(0, 0.05, 0);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.12;
+            container.prepend(renderer.domElement);
+
+            // Iluminação Realista de Estúdio Gastronômico
+            const ambientLight = new THREE.AmbientLight(0xfff6e5, 0.78);
+            scene.add(ambientLight);
+
+            const keyLight = new THREE.DirectionalLight(0xffe7ba, 1.9);
+            keyLight.position.set(3.5, 5.5, 5.5);
+            scene.add(keyLight);
+
+            const rimLight = new THREE.DirectionalLight(0xff6b4a, 0.95);
+            rimLight.position.set(-4.5, 2.5, -3.5);
+            scene.add(rimLight);
+
+            const warmFill = new THREE.PointLight(0xf59e0b, 0.95, 12);
+            warmFill.position.set(-1.5, -2.5, 3);
+            scene.add(warmFill);
+
+            // Grupo Principal do Pastel 3D
+            const pastelGroup = new THREE.Group();
+            scene.add(pastelGroup);
+
+            const { colorTex, bumpTex } = createFriedDoughTextures();
+
+            // 1. Corpo do Pastel de alta subdivisão com relevo orgânico de bolhas de fritura
+            const bodyGeo = new THREE.BoxGeometry(2.85, 1.62, 0.68, 72, 44, 16);
+            const posAttr = bodyGeo.attributes.position;
+            const v = new THREE.Vector3();
+
+            for (let i = 0; i < posAttr.count; i++) {
+                v.fromBufferAttribute(posAttr, i);
+                const nx = v.x / 1.425; // -1 a 1
+                const ny = v.y / 0.81;  // -1 a 1
+                const nz = v.z / 0.34;  // -1 a 1
+
+                // Área interna recheada vs borda achatada e selada
+                const innerMaskX = Math.max(0, 1 - Math.pow(Math.abs(nx), 2.6));
+                const innerMaskY = Math.max(0, 1 - Math.pow(Math.abs(ny), 2.6));
+                const bulge = innerMaskX * innerMaskY;
+
+                // Espessura base da borda selada + volume farto do recheio
+                let thickness = 0.032 + 0.38 * Math.pow(bulge, 0.58);
+
+                // Bolhas de fritura assimétricas e realistas na massa
+                const blister1 = Math.sin(v.x * 8.5 + v.y * 6.2) * Math.cos(v.y * 9.1 - v.x * 4.3);
+                const blister2 = Math.sin(v.x * 16.0 - v.y * 13.0) * 0.5;
+                const blister3 = Math.cos(v.x * 24.0 + v.y * 21.0) * 0.25;
+                const organicBlisters = Math.max(0, blister1 + blister2 + blister3) * 0.032 * bulge;
+
+                v.z = nz * (thickness + organicBlisters);
+
+                // Leve torção e ondulação natural de pastel artesanal feito na hora
+                v.z += Math.sin(nx * 2.2 + ny * 1.5) * 0.035;
+                v.y += Math.sin(nx * Math.PI) * 0.04;
+                v.x += Math.sin(ny * Math.PI) * 0.02;
+
+                posAttr.setXYZ(i, v.x, v.y, v.z);
+            }
+            bodyGeo.computeVertexNormals();
+
+            const doughMat = new THREE.MeshStandardMaterial({
+                map: colorTex,
+                bumpMap: bumpTex,
+                bumpScale: 0.042,
+                roughness: 0.36,
+                metalness: 0.04,
+            });
+            const pastelMesh = new THREE.Mesh(bodyGeo, doughMat);
+            pastelGroup.add(pastelMesh);
+
+            // 2. Borda frisada detalhada (recorte clássico de carretilha + marcas de garfo)
+            const crimpMat = new THREE.MeshStandardMaterial({
+                map: colorTex,
+                bumpMap: bumpTex,
+                bumpScale: 0.025,
+                color: 0xe29520,
+                roughness: 0.42,
+                metalness: 0.04
+            });
+
+            const toothGeo = new THREE.BoxGeometry(0.045, 0.14, 0.072);
+
+            // Frisado superior e inferior
+            for (let x = -1.34; x <= 1.34; x += 0.078) {
+                const curveY = Math.sin((x / 1.425) * Math.PI) * 0.04;
+
+                const topTooth = new THREE.Mesh(toothGeo, crimpMat);
+                topTooth.position.set(x, 0.76 + curveY, Math.sin(x * 2.2 + 1.5) * 0.032);
+                pastelGroup.add(topTooth);
+
+                const botTooth = new THREE.Mesh(toothGeo, crimpMat);
+                botTooth.position.set(x, -0.76 + curveY, Math.sin(x * 2.2 - 1.5) * 0.032);
+                pastelGroup.add(botTooth);
+            }
+
+            // Frisado lateral esquerdo e direito
+            for (let y = -0.70; y <= 0.70; y += 0.078) {
+                const curveX = Math.sin((y / 0.81) * Math.PI) * 0.02;
+
+                const leftTooth = new THREE.Mesh(toothGeo, crimpMat);
+                leftTooth.rotation.z = Math.PI / 2;
+                leftTooth.position.set(-1.37 + curveX, y, Math.sin(-2.2 + y * 1.5) * 0.032);
+                pastelGroup.add(leftTooth);
+
+                const rightTooth = new THREE.Mesh(toothGeo, crimpMat);
+                rightTooth.rotation.z = Math.PI / 2;
+                rightTooth.position.set(1.37 + curveX, y, Math.sin(2.2 + y * 1.5) * 0.032);
+                pastelGroup.add(rightTooth);
+            }
+
+            // 3. Sombra suave projetada abaixo do pastel para profundidade realista
+            const shadowCanvas = document.createElement("canvas");
+            shadowCanvas.width = 256;
+            shadowCanvas.height = 128;
+            const sCtx = shadowCanvas.getContext("2d");
+            const sGrad = sCtx.createRadialGradient(128, 64, 12, 128, 64, 115);
+            sGrad.addColorStop(0, "rgba(25, 8, 5, 0.45)");
+            sGrad.addColorStop(0.6, "rgba(25, 8, 5, 0.18)");
+            sGrad.addColorStop(1, "rgba(25, 8, 5, 0)");
+            sCtx.fillStyle = sGrad;
+            sCtx.fillRect(0, 0, 256, 128);
+
+            const shadowTex = new THREE.CanvasTexture(shadowCanvas);
+            const shadowPlane = new THREE.Mesh(
+                new THREE.PlaneGeometry(3.4, 1.5),
+                new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+            );
+            shadowPlane.rotation.x = -Math.PI / 2;
+            shadowPlane.position.y = -1.08;
+            scene.add(shadowPlane);
+
+            // Interação Touch e Mouse para girar o Pastel 3D
+            let isDragging = false;
+            let prevX = 0;
+            let prevY = 0;
+            let targetRotY = -0.28;
+            let targetRotX = 0.14;
+
+            container.addEventListener("mousedown", (e) => {
+                isDragging = true;
+                prevX = e.clientX;
+                prevY = e.clientY;
+            });
+
+            window.addEventListener("mouseup", () => {
+                isDragging = false;
+            });
+
+            window.addEventListener("mousemove", (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - prevX;
+                const dy = e.clientY - prevY;
+                targetRotY += dx * 0.012;
+                targetRotX = Math.max(-0.6, Math.min(0.6, targetRotX + dy * 0.008));
+                prevX = e.clientX;
+                prevY = e.clientY;
+            });
+
+            container.addEventListener("touchstart", (e) => {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    prevX = e.touches[0].clientX;
+                    prevY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            container.addEventListener("touchend", () => {
+                isDragging = false;
+            });
+
+            container.addEventListener("touchmove", (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                const dx = e.touches[0].clientX - prevX;
+                const dy = e.touches[0].clientY - prevY;
+                targetRotY += dx * 0.014;
+                targetRotX = Math.max(-0.6, Math.min(0.6, targetRotX + dy * 0.008));
+                prevX = e.touches[0].clientX;
+                prevY = e.touches[0].clientY;
+            }, { passive: true });
+
+            // Responsividade ao redimensionar tela
+            window.addEventListener("resize", () => {
+                if (!container) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            // Loop de Animação
+            const clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsed = clock.getElapsedTime();
+
+                if (!isDragging) {
+                    targetRotY += 0.0055;
+                }
+
+                pastelGroup.rotation.y += (targetRotY - pastelGroup.rotation.y) * 0.1;
+                pastelGroup.rotation.x += (targetRotX - pastelGroup.rotation.x) * 0.1;
+                const floatOffset = Math.sin(elapsed * 2.0) * 0.065;
+                pastelGroup.position.y = floatOffset + 0.06;
+                pastelGroup.rotation.z = Math.sin(elapsed * 1.3) * 0.035;
+
+                // Sombra acompanha suavemente a flutuação
+                const shadowScale = 1 - floatOffset * 0.35;
+                shadowPlane.scale.set(shadowScale, shadowScale, 1);
+
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        // =========================================================================
+        // DADOS DO CARDÁPIO - ZAMPI PASTELARIA (27 SABORES ORGANIZADOS POR CATEGORIA)
+        // =========================================================================
+        const WHATSAPP_NUMBER = "5519991160218";
+        const PIX_KEY = "34865024840";
+        const DELIVERY_FEE = 5.00;
+
+        const MENU_ITEMS = [
+            // CATEGORIA 1: CARNE
+            {
+                id: 1,
+                number: "01",
+                category: "Carne",
+                name: "Carne",
+                description: "Carne moída selecionada, refogada com tempero caseiro fresco.",
+                price: 16.00
+            },
+            {
+                id: 2,
+                number: "02",
+                category: "Carne",
+                name: "Carne com Azeitona",
+                description: "Carne moída bem temperada com azeitonas verdes fatiadas.",
+                price: 16.50
+            },
+            {
+                id: 3,
+                number: "03",
+                category: "Carne",
+                name: "Carne com Queijo",
+                description: "Carne moída suculenta coberta com queijo mussarela derretido.",
+                price: 17.00
+            },
+            {
+                id: 4,
+                number: "04",
+                category: "Carne",
+                name: "Carne com Ovo",
+                description: "Carne moída temperada acompanhada de ovo cozido picado.",
+                price: 16.50
+            },
+            {
+                id: 5,
+                number: "05",
+                category: "Carne",
+                name: "Carne com Queijo e Ovo",
+                description: "Carne moída selecionada, mussarela derretida e ovo picado.",
+                price: 18.00
+            },
+
+            // CATEGORIA 2: FRANGO
+            {
+                id: 6,
+                number: "06",
+                category: "Frango",
+                name: "Frango com Catupiry",
+                description: "Peito de frango desfiado e temperado com legítimo Catupiry cremoso.",
+                price: 16.00
+            },
+            {
+                id: 7,
+                number: "07",
+                category: "Frango",
+                name: "Frango com Queijo",
+                description: "Frango desfiado suculento com generosa camada de queijo mussarela.",
+                price: 17.00
+            },
+            {
+                id: 8,
+                number: "08",
+                category: "Frango",
+                name: "Da Casa",
+                description: "Frango desfiado, cubos de bacon crocante e Catupiry cremoso.",
+                price: 18.00
+            },
+            {
+                id: 9,
+                number: "09",
+                category: "Frango",
+                name: "Brasileiro",
+                description: "Frango desfiado, milho verde, bacon crocante e Catupiry.",
+                price: 18.50
+            },
+            {
+                id: 10,
+                number: "10",
+                category: "Frango",
+                name: "Frango com Cheddar",
+                description: "Peito de frango desfiado finalizado com cheddar cremoso intenso.",
+                price: 17.00
+            },
+            {
+                id: 16,
+                number: "16",
+                category: "Frango",
+                name: "Frango, Azeitona, Bacon e Queijo",
+                description: "Frango desfiado, azeitona verde, bacon crocante e mussarela.",
+                price: 18.00
+            },
+
+            // CATEGORIA 3: QUEIJOS & TRADICIONAIS
+            {
+                id: 11,
+                number: "11",
+                category: "Queijos & Tradicionais",
+                name: "Tradicional",
+                description: "O clássico: presunto fatiado de primeira e queijo mussarela.",
+                price: 16.00
+            },
+            {
+                id: 12,
+                number: "12",
+                category: "Queijos & Tradicionais",
+                name: "Pizza",
+                description: "Presunto, orégano, rodelas de tomate fresco e queijo mussarela.",
+                price: 16.00
+            },
+            {
+                id: 13,
+                number: "13",
+                category: "Queijos & Tradicionais",
+                name: "Queijo",
+                description: "Recheio generoso de queijo mussarela derretido.",
+                price: 16.00
+            },
+            {
+                id: 14,
+                number: "14",
+                category: "Queijos & Tradicionais",
+                name: "Dois Queijos",
+                description: "Combinação cremosa de queijo mussarela com Catupiry.",
+                price: 16.00
+            },
+            {
+                id: 15,
+                number: "15",
+                category: "Queijos & Tradicionais",
+                name: "Três Queijos",
+                description: "Tripla camada de queijo mussarela, Catupiry e cheddar.",
+                price: 17.00
+            },
+            {
+                id: 23,
+                number: "23",
+                category: "Queijos & Tradicionais",
+                name: "Queijo com Bacon",
+                description: "Queijo mussarela derretido com pedaços de bacon crocante.",
+                price: 16.00
+            },
+            {
+                id: 24,
+                number: "24",
+                category: "Queijos & Tradicionais",
+                name: "Queijo com Milho",
+                description: "Queijo mussarela derretido acompanhado de milho verde doce.",
+                price: 15.50
+            },
+            {
+                id: 25,
+                number: "25",
+                category: "Queijos & Tradicionais",
+                name: "Corn Bacon",
+                description: "Queijo mussarela, milho verde e bacon crocante.",
+                price: 16.50
+            },
+
+            // CATEGORIA 4: GOURMET & LANCHES
+            {
+                id: 17,
+                number: "17",
+                category: "Gourmet & Lanches",
+                name: "Pastel X-Burguer",
+                description: "2 hambúrgueres suculentos, presunto, bacon crocante e queijo.",
+                price: 16.00
+            },
+            {
+                id: 18,
+                number: "18",
+                category: "Gourmet & Lanches",
+                name: "Pastel Burguer Cheddar",
+                description: "2 hambúrgueres suculentos, presunto, bacon crocante e cheddar.",
+                price: 15.50
+            },
+            {
+                id: 19,
+                number: "19",
+                category: "Gourmet & Lanches",
+                name: "Pastel X-Egg",
+                description: "2 hambúrgueres suculentos, queijo mussarela, bacon e ovo.",
+                price: 16.00
+            },
+            {
+                id: 20,
+                number: "20",
+                category: "Gourmet & Lanches",
+                name: "Pastel Dog",
+                description: "Purê de batata cremoso, salsicha, batata palha e queijo.",
+                price: 15.00
+            },
+            {
+                id: 21,
+                number: "21",
+                category: "Gourmet & Lanches",
+                name: "Americano",
+                description: "Carne moída, frango desfiado, bacon crocante e cheddar.",
+                price: 16.00
+            },
+            {
+                id: 22,
+                number: "22",
+                category: "Gourmet & Lanches",
+                name: "Super Pastel",
+                description: "Carne moída, frango desfiado, queijo, bacon e cheddar.",
+                price: 16.50
+            },
+            {
+                id: 27,
+                number: "27",
+                category: "Gourmet & Lanches",
+                name: "Pastel X-Tudo",
+                description: "2 hambúrgueres, presunto, bacon crocante, ovo e queijo.",
+                price: 18.00
+            },
+
+            // ÚNICO ESPECIAL SEPARADO SOZINHO: MONTE SEU PASTEL (#26)
+            {
+                id: 26,
+                number: "26",
+                category: "Monte Seu Pastel",
+                name: "Monte Seu Pastel",
+                description: "Escolha 4 ingredientes do nosso balcão e crie seu pastel exclusivo feito na hora.",
+                price: 19.50,
+                isSpecialOnly: true
+            }
+        ];
+
+        const CATEGORIES = [
+            "Todos",
+            "Carne",
+            "Frango",
+            "Queijos & Tradicionais",
+            "Gourmet & Lanches",
+            "Monte Seu Pastel"
+        ];
+
+        const CUSTOM_INGREDIENTS = [
+            "Carne Moída",
+            "Frango Desfiado",
+            "Queijo Mussarela",
+            "Catupiry",
+            "Cheddar",
+            "Presunto",
+            "Bacon Crocante",
+            "Hambúrguer",
+            "Salsicha",
+            "Ovo",
+            "Azeitona",
+            "Tomate",
+            "Milho",
+            "Purê de Batata",
+            "Batata Palha",
+            "Orégano"
+        ];
+
+        // =========================================================================
+        // ESTADO DA APLICAÇÃO
+        // =========================================================================
+        let cart = [];
+        let activeCategory = "Todos";
+        let searchQuery = "";
+        let currentModalItem = null;
+        let currentModalQty = 1;
+        let selectedIngredients = [];
+
+        function formatBRL(value) {
+            return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        // =========================================================================
+        // INICIALIZAÇÃO
+        // =========================================================================
+        window.onload = function () {
+            initHero3D();
+            renderCategoryTabs();
+            renderMenu();
+            renderCustomIngredients();
+
+            const searchInput = document.getElementById("searchInput");
+            const clearBtn = document.getElementById("clearSearchBtn");
+
+            searchInput.addEventListener("input", (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                clearBtn.classList.toggle("hidden", searchQuery.length === 0);
+                renderMenu();
+            });
+        };
+
+        function clearSearch() {
+            const searchInput = document.getElementById("searchInput");
+            searchInput.value = "";
+            searchQuery = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            renderMenu();
+        }
+
+        // =========================================================================
+        // RENDERIZAÇÃO DE ABAS E CARDÁPIO
+        // =========================================================================
+        function renderCategoryTabs() {
+            const tabsContainer = document.getElementById("categoryTabs");
+            tabsContainer.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                const isMonte = cat === "Monte Seu Pastel";
+                let btnClasses = "";
+
+                if (isActive) {
+                    btnClasses = isMonte 
+                        ? "bg-brand-ink text-brand-gold shadow-md border border-brand-gold/40" 
+                        : "bg-brand-red text-white shadow-md";
+                } else {
+                    btnClasses = isMonte
+                        ? "bg-amber-50 text-amber-900 border border-amber-300 font-extrabold"
+                        : "bg-white text-stone-600 border border-stone-200 hover:border-brand-red/40";
+                }
+
+                return `
+                    <button onclick="selectCategory('${cat}')" 
+                        class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${btnClasses}">
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(category) {
+            activeCategory = category;
+            renderCategoryTabs();
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const container = document.getElementById("menuContainer");
+            
+            const filtered = MENU_ITEMS.filter(item => {
+                const matchesCategory = activeCategory === "Todos" || item.category === activeCategory;
+                const matchesSearch = !searchQuery || 
+                    item.name.toLowerCase().includes(searchQuery) || 
+                    item.description.toLowerCase().includes(searchQuery) ||
+                    item.number.includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 bg-white rounded-3xl border border-stone-200 p-6 shadow-xs">
+                        <p class="font-display font-black text-lg text-stone-800">Nenhum pastel encontrado</p>
+                        <p class="text-sm text-stone-500 mt-1">Tente buscar por outro sabor, número ou ingrediente.</p>
+                        <button onclick="resetFilters()" class="mt-4 bg-brand-red text-white text-xs font-extrabold px-5 py-3 rounded-xl shadow-sm">
+                            Ver cardápio completo
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const categoriesToRender = activeCategory === "Todos" 
+                ? CATEGORIES.filter(c => c !== "Todos") 
+                : [activeCategory];
+
+            let html = "";
+
+            categoriesToRender.forEach(cat => {
+                const itemsInCat = filtered.filter(i => i.category === cat);
+                if (itemsInCat.length === 0) return;
+
+                // Seção exclusiva e separada sozinha para "Monte Seu Pastel"
+                if (cat === "Monte Seu Pastel") {
+                    const specialItem = itemsInCat[0];
+                    html += `
+                        <section class="pt-2 pb-2">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-6 bg-brand-gold rounded-full"></span>
+                                    <h2 class="font-display text-xl font-black text-stone-900 tracking-tight">Especial Exclusivo</h2>
+                                </div>
+                                <span class="text-[10px] font-black uppercase tracking-widest text-amber-800 bg-brand-yellowLight px-2.5 py-1 rounded-lg border border-amber-300">
+                                    4 Ingredientes
+                                </span>
+                            </div>
+
+                            <div onclick="openCustomModal()" class="special-gold-card rounded-3xl p-5 text-white cursor-pointer active:scale-[0.985] transition-transform relative overflow-hidden">
+                                <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-brand-gold/15 blur-xl pointer-events-none"></div>
+                                
+                                <div class="flex items-start justify-between gap-3 relative z-10">
+                                    <div>
+                                        <span class="inline-block bg-brand-gold text-brand-ink text-[11px] font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider">
+                                            #${specialItem.number} • Exclusivo da Casa
+                                        </span>
+                                        <h3 class="font-display text-2xl font-black text-white mt-2">
+                                            ${specialItem.name}
+                                        </h3>
+                                        <p class="text-xs text-white/85 mt-1.5 leading-relaxed max-w-xs">
+                                            ${specialItem.description}
+                                        </p>
+                                    </div>
+
+                                    <div class="text-right shrink-0">
+                                        <span class="block text-[10px] uppercase tracking-wider text-brand-gold font-bold">Valor</span>
+                                        <span class="font-display font-black text-2xl text-brand-gold">
+                                            ${formatBRL(specialItem.price)}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between relative z-10">
+                                    <span class="text-[11px] text-white/80 font-medium">Toque para escolher 4 recheios</span>
+                                    <span class="bg-brand-gold text-brand-ink font-black text-xs px-4 py-2 rounded-xl shadow-md">
+                                        Montar Agora →
+                                    </span>
+                                </div>
+                            </div>
+                        </section>
+                    `;
+                    return;
+                }
+
+                // Demais categorias padrão (sem tag de "especial")
+                html += `
+                    <section class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-6 bg-brand-red rounded-full"></span>
+                                <h2 class="font-display text-xl font-black text-stone-900 tracking-tight">${cat}</h2>
+                            </div>
+                            <span class="text-xs font-bold text-stone-500 bg-stone-200/70 px-2.5 py-0.5 rounded-lg">${itemsInCat.length} opções</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            ${itemsInCat.map(item => createItemCardHTML(item)).join("")}
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function resetFilters() {
+            activeCategory = "Todos";
+            clearSearch();
+            renderCategoryTabs();
+            renderMenu();
+        }
+
+        function createItemCardHTML(item) {
+            return `
+                <div onclick="openItemModal(${item.id})" 
+                    class="card-3d rounded-2xl p-4 border border-stone-200/90 hover:border-brand-red/40 cursor-pointer flex items-center justify-between gap-3.5">
+                    
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-[11px] font-extrabold bg-stone-100 text-stone-700 px-2 py-0.5 rounded-md border border-stone-200/70">
+                                #${item.number}
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-base text-stone-900 leading-snug">
+                            ${item.name}
+                        </h3>
+
+                        <p class="text-xs text-stone-500 mt-1 line-clamp-2 leading-relaxed">
+                            ${item.description}
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col items-end justify-between shrink-0 self-stretch">
+                        <span class="font-display font-black text-base text-brand-red bg-red-50/80 border border-red-100 px-2.5 py-1 rounded-xl">
+                            ${formatBRL(item.price)}
+                        </span>
+
+                        <button type="button" class="mt-3 bg-brand-red text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-xs flex items-center gap-1">
+                            <span>+ Sacola</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // MODAL DE ITEM PADRÃO
+        // =========================================================================
+        function openItemModal(itemId) {
+            const item = MENU_ITEMS.find(i => i.id === itemId);
+            if (!item) return;
+
+            currentModalItem = item;
+            currentModalQty = 1;
+
+            document.getElementById("modalItemCategory").textContent = item.category;
+            document.getElementById("modalItemName").textContent = `#${item.number} • ${item.name}`;
+            document.getElementById("modalItemDesc").textContent = item.description;
+            document.getElementById("modalItemUnitPrice").textContent = formatBRL(item.price);
+            document.getElementById("itemObsInput").value = "";
+            updateModalItemTotals();
+
+            document.getElementById("itemModal").classList.remove("hidden");
+        }
+
+        function closeItemModal() {
+            document.getElementById("itemModal").classList.add("hidden");
+            currentModalItem = null;
+        }
+
+        function changeModalQty(delta) {
+            currentModalQty = Math.max(1, currentModalQty + delta);
+            updateModalItemTotals();
+        }
+
+        function updateModalItemTotals() {
+            if (!currentModalItem) return;
+            document.getElementById("modalItemQty").textContent = currentModalQty;
+            const totalItem = currentModalItem.price * currentModalQty;
+            document.getElementById("modalItemSubtotalBtn").textContent = formatBRL(totalItem);
+        }
+
+        function confirmAddItem() {
+            if (!currentModalItem) return;
+
+            const obs = document.getElementById("itemObsInput").value.trim();
+
+            cart.push({
+                uid: Date.now() + Math.random(),
+                number: currentModalItem.number,
+                name: currentModalItem.name,
+                qty: currentModalQty,
+                obs: obs,
+                unitPrice: currentModalItem.price
+            });
+
+            const addedName = currentModalItem.name;
+            closeItemModal();
+            updateCartUI();
+            showToast(`${currentModalQty}x ${addedName} adicionado!`);
+        }
+
+        // =========================================================================
+        // MODAL "MONTE SEU PASTEL" (EXCLUSIVO - 4 INGREDIENTES - R$ 19,50)
+        // =========================================================================
+        function renderCustomIngredients() {
+            const grid = document.getElementById("ingredientsGrid");
+            grid.innerHTML = CUSTOM_INGREDIENTS.map(ing => `
+                <button type="button" onclick="toggleIngredient('${ing}')" data-ing="${ing}"
+                    class="ing-btn text-left p-3 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 text-xs font-bold flex items-center justify-between transition-all">
+                    <span>${ing}</span>
+                    <span class="ing-check w-5 h-5 rounded-full border border-stone-300 flex items-center justify-center text-[10px]"></span>
+                </button>
+            `).join("");
+        }
+
+        function openCustomModal() {
+            selectedIngredients = [];
+            document.getElementById("customObsInput").value = "";
+            updateCustomModalUI();
+            document.getElementById("customModal").classList.remove("hidden");
+        }
+
+        function closeCustomModal() {
+            document.getElementById("customModal").classList.add("hidden");
+        }
+
+        function toggleIngredient(ing) {
+            const index = selectedIngredients.indexOf(ing);
+            if (index > -1) {
+                selectedIngredients.splice(index, 1);
+            } else {
+                if (selectedIngredients.length >= 4) {
+                    showToast("Limite de 4 ingredientes atingido! Desmarque um para trocar.");
+                    return;
+                }
+                selectedIngredients.push(ing);
+            }
+            updateCustomModalUI();
+        }
+
+        function updateCustomModalUI() {
+            const count = selectedIngredients.length;
+            document.getElementById("customCounterBadge").textContent = `${count} / 4 escolhidos`;
+
+            document.querySelectorAll(".ing-btn").forEach(btn => {
+                const ing = btn.getAttribute("data-ing");
+                const isSelected = selectedIngredients.includes(ing);
+                const check = btn.querySelector(".ing-check");
+
+                if (isSelected) {
+                    btn.className = "ing-btn text-left p-3 rounded-xl border-2 border-brand-red bg-red-50/80 text-brand-red text-xs font-extrabold flex items-center justify-between transition-all";
+                    check.className = "ing-check w-5 h-5 rounded-full bg-brand-red text-white flex items-center justify-center text-[10px]";
+                    check.textContent = "✓";
+                } else {
+                    btn.className = "ing-btn text-left p-3 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 text-xs font-bold flex items-center justify-between transition-all";
+                    check.className = "ing-check w-5 h-5 rounded-full border border-stone-300 flex items-center justify-center text-[10px]";
+                    check.textContent = "";
+                }
+            });
+
+            const confirmBtn = document.getElementById("confirmCustomBtn");
+            if (count === 4) {
+                confirmBtn.disabled = false;
+                confirmBtn.className = "flex-1 bg-brand-red hover:bg-brand-redDark active:scale-[0.98] text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-lg shadow-brand-red/25 transition-all flex items-center justify-between";
+                confirmBtn.innerHTML = `<span>Adicionar</span><span class="bg-black/25 px-3 py-1 rounded-xl text-brand-gold font-display font-black">R$ 19,50</span>`;
+            } else {
+                confirmBtn.disabled = true;
+                confirmBtn.className = "flex-1 bg-stone-200 text-stone-500 font-bold py-3.5 px-4 rounded-2xl transition-all flex items-center justify-center";
+                const faltam = 4 - count;
+                confirmBtn.innerHTML = `<span>Escolha mais ${faltam} ingrediente${faltam > 1 ? 's' : ''}</span>`;
+            }
+        }
+
+        function confirmCustomPastel() {
+            if (selectedIngredients.length !== 4) return;
+
+            const obs = document.getElementById("customObsInput").value.trim();
+            const customDetails = `Sabores: ${selectedIngredients.join(", ")}`;
+            const fullObs = obs ? `${customDetails} | Obs: ${obs}` : customDetails;
+
+            cart.push({
+                uid: Date.now() + Math.random(),
+                number: "26",
+                name: "Monte Seu Pastel (4 Ingredientes)",
+                qty: 1,
+                obs: fullObs,
+                unitPrice: 19.50
+            });
+
+            closeCustomModal();
+            updateCartUI();
+            showToast("Monte Seu Pastel adicionado à sacolinha!");
+        }
+
+        // =========================================================================
+        // SACOLINHA, CÁLCULOS E COMANDA WHATSAPP
+        // =========================================================================
+        function getCartTotals() {
+            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            const subtotal = cart.reduce((acc, item) => acc + (item.unitPrice * item.qty), 0);
+            const grandTotal = subtotal + DELIVERY_FEE;
+            return { totalQty, subtotal, grandTotal };
+        }
+
+        function updateCartUI() {
+            const { totalQty, grandTotal } = getCartTotals();
+            const bar = document.getElementById("floatingCartBar");
+            const badge = document.getElementById("cartBadgeCount");
+            const barTotal = document.getElementById("cartBarTotal");
+
+            badge.textContent = totalQty;
+            barTotal.textContent = formatBRL(grandTotal);
+
+            if (totalQty > 0) {
+                bar.classList.remove("translate-y-full");
+                const btn = document.getElementById("openCartBtn");
+                btn.classList.remove("cart-bounce");
+                void btn.offsetWidth;
+                btn.classList.add("cart-bounce");
+            } else {
+                bar.classList.add("translate-y-full");
+            }
+        }
+
+        function openCartModal() {
+            if (cart.length === 0) {
+                showToast("Sua sacolinha está vazia. Escolha um pastel!");
+                return;
+            }
+            renderCartItems();
+            document.getElementById("cartModal").classList.remove("hidden");
+        }
+
+        function closeCartModal() {
+            document.getElementById("cartModal").classList.add("hidden");
+        }
+
+        function renderCartItems() {
+            const list = document.getElementById("cartItemsList");
+            const { totalQty, subtotal, grandTotal } = getCartTotals();
+
+            document.getElementById("summaryQty").textContent = totalQty;
+            document.getElementById("summarySubtotal").textContent = formatBRL(subtotal);
+            document.getElementById("summaryGrandTotal").textContent = formatBRL(grandTotal);
+            document.getElementById("pixTotalHighlight").textContent = formatBRL(grandTotal);
+
+            list.innerHTML = cart.map((item, idx) => {
+                const itemTotal = item.unitPrice * item.qty;
+                return `
+                    <div class="bg-white rounded-2xl p-3.5 border border-stone-200 shadow-2xs flex items-start justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] font-extrabold bg-stone-100 text-stone-600 px-1.5 py-0.5 rounded">#${item.number}</span>
+                                <h5 class="font-bold text-sm text-stone-900 truncate">${item.name}</h5>
+                            </div>
+                            ${item.obs ? `<p class="text-xs text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg px-2 py-1 mt-1.5 leading-snug">${item.obs}</p>` : ''}
+                            <div class="flex items-center gap-2 mt-1.5">
+                                <span class="text-xs font-extrabold text-brand-red">${formatBRL(itemTotal)}</span>
+                                <span class="text-[11px] text-stone-400">(${formatBRL(item.unitPrice)} un.)</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 bg-stone-100 rounded-xl p-1 shrink-0">
+                            <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white text-stone-700 font-bold text-sm shadow-2xs flex items-center justify-center">
+                                ${item.qty === 1 ? '🗑' : '−'}
+                            </button>
+                            <span class="w-6 text-center font-extrabold text-xs text-stone-900">${item.qty}</span>
+                            <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white text-brand-red font-bold text-sm shadow-2xs flex items-center justify-center">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function updateCartItemQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+
+            updateCartUI();
+
+            if (cart.length === 0) {
+                closeCartModal();
+                showToast("Sacolinha esvaziada.");
+            } else {
+                renderCartItems();
+            }
+        }
+
+        function copyPixKey() {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = PIX_KEY;
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.focus();
+            tempInput.select();
+
+            try {
+                document.execCommand("copy");
+                showToast("Chave PIX (34865024840) copiada!");
+            } catch (err) {
+                showToast("Chave PIX: 34865024840");
+            }
+
+            document.body.removeChild(tempInput);
+        }
+
+        function finalizeOrder() {
+            const nameInput = document.getElementById("customerName");
+            const addressInput = document.getElementById("customerAddress");
+            const refInput = document.getElementById("customerReference");
+            const generalObsInput = document.getElementById("orderGeneralObs");
+
+            const name = nameInput.value.trim();
+            const address = addressInput.value.trim();
+            const reference = refInput.value.trim();
+            const generalObs = generalObsInput.value.trim();
+
+            if (!name) {
+                nameInput.focus();
+                showToast("Por favor, informe seu nome completo.");
+                return;
+            }
+
+            if (!address) {
+                addressInput.focus();
+                showToast("Por favor, informe o endereço de entrega.");
+                return;
+            }
+
+            const { totalQty, subtotal, grandTotal } = getCartTotals();
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString("pt-BR");
+            const timeStr = now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+            const orderCode = Math.floor(1000 + Math.random() * 9000);
+
+            let comanda = "";
+            comanda += "================================\n";
+            comanda += "       *ZAMPI PASTELARIA*       \n";
+            comanda += " _+10 anos de pastéis gourmet_  \n";
+            comanda += "      *(FEITO NA HORA)*         \n";
+            comanda += "================================\n";
+            comanda += `*COMANDA #${orderCode}*\n`;
+            comanda += `Data: ${dateStr} às ${timeStr}\n`;
+            comanda += "--------------------------------\n";
+            comanda += "*ITENS DO PEDIDO:*\n\n";
+
+            cart.forEach((item, i) => {
+                const itemTotal = item.unitPrice * item.qty;
+                comanda += `*${item.qty}x [#${item.number}] ${item.name}*\n`;
+                comanda += `   Unit.: ${formatBRL(item.unitPrice)} | Sub.: *${formatBRL(itemTotal)}*\n`;
+                if (item.obs) {
+                    comanda += `   _Obs: ${item.obs}_\n`;
+                }
+                if (i < cart.length - 1) comanda += "\n";
+            });
+
+            comanda += "--------------------------------\n";
+            comanda += `Qtd. Total: *${totalQty} pastel(is)*\n`;
+            comanda += `Subtotal Pastéis: *${formatBRL(subtotal)}*\n`;
+            comanda += `Taxa de Entrega: *R$ 5,00*\n`;
+            comanda += `*VALOR TOTAL: ${formatBRL(grandTotal)}*\n`;
+            comanda += "--------------------------------\n";
+            comanda += "*DADOS PARA ENTREGA:*\n";
+            comanda += `Cliente: *${name}*\n`;
+            comanda += `Endereço: *${address}*\n`;
+            if (reference) {
+                comanda += `Referência: ${reference}\n`;
+            }
+            if (generalObs) {
+                comanda += `Obs. Geral: _${generalObs}_\n`;
+            }
+            comanda += "--------------------------------\n";
+            comanda += "*PAGAMENTO VIA PIX:*\n";
+            comanda += `Chave CPF: *${PIX_KEY}*\n`;
+            comanda += "================================\n";
+            comanda += "_Pedido enviado pelo Cardápio Digital_";
+
+            const encodedMessage = encodeURIComponent(comanda);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, "_blank");
+
+            // Reset completo para novos pedidos sem deixar dados salvos
+            resetEverything();
+        }
+
+        function resetEverything() {
+            cart = [];
+            selectedIngredients = [];
+            currentModalItem = null;
+            currentModalQty = 1;
+
+            document.getElementById("customerName").value = "";
+            document.getElementById("customerAddress").value = "";
+            document.getElementById("customerReference").value = "";
+            document.getElementById("orderGeneralObs").value = "";
+            document.getElementById("itemObsInput").value = "";
+            document.getElementById("customObsInput").value = "";
+
+            closeCartModal();
+            closeItemModal();
+            closeCustomModal();
+            updateCartUI();
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast("Pedido enviado! Cardápio zerado para um novo pedido.");
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toast-msg");
+
+            toastMsg.textContent = message;
+            toast.classList.remove("opacity-0", "-translate-y-4");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "-translate-y-4");
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
