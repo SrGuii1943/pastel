@@ -145,7 +145,7 @@
                 </div>
             </div>
 
-            <!-- Título Principal & Selo Feito na Hora -->
+            <!-- Título Principal & Selo Montado na Hora -->
             <div class="flex items-start justify-between gap-3">
                 <div>
                     <h1 class="font-brand text-3xl sm:text-4xl font-black tracking-tight leading-tight text-white drop-shadow-sm">
@@ -160,7 +160,7 @@
                     <span class="inline-flex items-center bg-brand-gold text-brand-ink text-[11px] font-black px-3 py-1.5 rounded-xl shadow-lg uppercase tracking-wider">
                         Feito na Hora
                     </span>
-                    <p class="text-[11px] text-white/85 mt-1.5 font-semibold">Entrega fixa: R$ 5,00</p>
+                    <p class="text-[11px] text-white/85 mt-1.5 font-semibold">Entrega: R$ 3,00 (Grátis acima de 5 pastéis)</p>
                 </div>
             </div>
         </div>
@@ -205,7 +205,7 @@
         <div class="inline-block w-10 h-1 bg-brand-yellow rounded-full mb-1"></div>
         <p class="font-display font-black text-stone-800 text-base">Zampi Pastelaria</p>
         <p class="font-medium text-stone-600">Mais de 10 anos de experiência com pastéis gourmet</p>
-        <p class="text-[11px] text-stone-400 pt-1">Pastéis feitos na hora • Entrega taxa fixa de R$ 5,00</p>
+        <p class="text-[11px] text-stone-400 pt-1">Pastéis feitos na hora • Entrega R$ 3,00 (Grátis acima de 5 pastéis)</p>
     </footer>
 
     <!-- Barra Flutuante Inferior da Sacolinha -->
@@ -342,46 +342,38 @@
             <div class="px-5 pt-3 pb-3.5 bg-brand-cream border-b border-stone-200 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-brand-red text-white flex items-center justify-center shadow-xs">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
                     </div>
                     <div>
-                        <h3 class="font-display text-xl font-black text-stone-900 leading-none">Sua Sacolinha</h3>
-                        <span class="text-[11px] text-stone-500 font-medium">Confira os itens e finalize</span>
+                        <h3 class="font-display text-xl font-black text-stone-900">Sua Sacolinha</h3>
+                        <p class="text-[11px] text-stone-500">Zampi Pastelaria • Feito na Hora</p>
                     </div>
                 </div>
-                <button onclick="closeCartModal()" class="text-stone-500 hover:text-stone-900 bg-stone-200/80 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">
-                    ✕
-                </button>
+                <button onclick="closeCartModal()" class="w-9 h-9 rounded-full bg-stone-200 text-stone-700 font-bold flex items-center justify-center">✕</button>
             </div>
 
-            <!-- Corpo Rolável -->
-            <div class="p-5 overflow-y-auto space-y-5 flex-1" id="cartScrollArea">
+            <!-- Conteúdo Rolável da Sacolinha -->
+            <div class="p-5 overflow-y-auto space-y-5 flex-1">
                 
-                <!-- Lista de Itens na Sacola -->
-                <div>
-                    <div class="flex items-center justify-between mb-2.5">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Itens do Pedido</span>
-                        <button onclick="closeCartModal()" class="text-xs font-extrabold text-brand-red hover:underline">+ Adicionar mais pastéis</button>
-                    </div>
-                    <div id="cartItemsList" class="space-y-2.5">
-                        <!-- Itens renderizados aqui -->
-                    </div>
+                <!-- Lista de Itens Adicionados -->
+                <div id="cartItemsList" class="space-y-3">
+                    <!-- Gerado via JS -->
                 </div>
 
-                <!-- Resumo Financeiro Real (Subtotal + R$ 5,00 Entrega = Total Exato) -->
+                <!-- Resumo Financeiro Real (Subtotal + Entrega = Total Exato) -->
                 <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-2.5">
                     <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-400">Resumo de Valores</h4>
                     <div class="flex justify-between text-sm text-stone-600">
-                        <span>Subtotal dos Pastéis (<span id="summaryQty">0</span> un.)</span>
+                        <span>Subtotal dos Itens (<span id="summaryQty">0</span> un.)</span>
                         <span id="summarySubtotal" class="font-bold text-stone-900">R$ 0,00</span>
                     </div>
-                    <div class="flex justify-between text-sm text-stone-600">
-                        <span>Taxa de Entrega</span>
-                        <span class="font-bold text-emerald-700">R$ 5,00</span>
+                    <div class="flex justify-between text-sm text-stone-600 items-center">
+                        <span>Taxa de Entrega <span id="freeDeliveryBadge" class="hidden ml-1 text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded uppercase">Grátis (+5 pastéis)</span></span>
+                        <span id="summaryDeliveryFee" class="font-bold text-emerald-700">R$ 3,00</span>
                     </div>
                     <div class="pt-3 border-t border-dashed border-stone-300 flex justify-between items-center">
                         <span class="font-extrabold text-stone-900 text-base">Valor Total</span>
-                        <span id="summaryGrandTotal" class="font-display font-black text-2xl text-brand-red">R$ 5,00</span>
+                        <span id="summaryGrandTotal" class="font-display font-black text-2xl text-brand-red">R$ 3,00</span>
                     </div>
                 </div>
 
@@ -417,29 +409,55 @@
                     </div>
                 </div>
 
-                <!-- Bloco de Pagamento via PIX -->
-                <div class="bg-amber-50/95 rounded-2xl p-4 border-2 border-brand-yellow/70 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-brand-red text-white font-black text-xs flex items-center justify-center">2</span>
-                            <h4 class="font-extrabold text-stone-900 text-sm">Pagamento via PIX</h4>
-                        </div>
-                        <span class="text-[10px] font-black uppercase bg-brand-gold text-brand-ink px-2 py-0.5 rounded">Chave CPF</span>
+                <!-- Bloco de Formas de Pagamento (PIX ou Dinheiro) -->
+                <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-3.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-red text-white font-black text-xs flex items-center justify-center">2</span>
+                        <h4 class="font-extrabold text-stone-900 text-sm">Forma de Pagamento *</h4>
                     </div>
 
-                    <p class="text-xs text-stone-700 leading-relaxed">
-                        Valor total já com a entrega: <strong id="pixTotalHighlight" class="text-brand-red text-sm">R$ 0,00</strong>. Copie a chave PIX abaixo para agilizar seu pedido:
-                    </p>
-
-                    <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
-                        <div class="pl-1">
-                            <span class="block text-[10px] text-stone-400 font-bold uppercase">Chave PIX Zampi Pastelaria</span>
-                            <span id="pixKeyText" class="font-mono font-black text-base text-stone-900 tracking-wide">34865024840</span>
-                        </div>
-                        <button type="button" onclick="copyPixKey()" class="bg-brand-gold hover:bg-amber-400 active:scale-95 text-brand-ink font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-xs transition-all flex items-center gap-1.5 shrink-0">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                            Copiar PIX
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" id="payPixBtn" onclick="selectPaymentMethod('PIX')"
+                            class="py-3 px-3 rounded-xl border-2 border-brand-red bg-red-50/70 text-brand-red font-extrabold text-sm flex items-center justify-center gap-2 transition-all">
+                            <span>PIX</span>
                         </button>
+                        <button type="button" id="payCashBtn" onclick="selectPaymentMethod('Dinheiro')"
+                            class="py-3 px-3 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                            <span>Dinheiro</span>
+                        </button>
+                    </div>
+
+                    <!-- Detalhes PIX -->
+                    <div id="pixPaymentSection" class="bg-amber-50/95 rounded-2xl p-3.5 border-2 border-brand-yellow/70 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-stone-900">Pagamento via PIX</span>
+                            <span class="text-[10px] font-black uppercase bg-brand-gold text-brand-ink px-2 py-0.5 rounded">Chave CPF</span>
+                        </div>
+
+                        <p class="text-xs text-stone-700 leading-relaxed">
+                            Valor total: <strong id="pixTotalHighlight" class="text-brand-red text-sm">R$ 0,00</strong>. Copie a chave PIX abaixo para agilizar seu pedido:
+                        </p>
+
+                        <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
+                            <div class="pl-1">
+                                <span class="block text-[10px] text-stone-400 font-bold uppercase">Chave PIX Zampi Pastelaria</span>
+                                <span id="pixKeyText" class="font-mono font-black text-base text-stone-900 tracking-wide">34065024840</span>
+                            </div>
+                            <button type="button" onclick="copyPixKey()" class="bg-brand-gold hover:bg-amber-400 active:scale-95 text-brand-ink font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-xs transition-all flex items-center gap-1.5 shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                Copiar PIX
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Detalhes Dinheiro (Troco para quanto) -->
+                    <div id="cashPaymentSection" class="hidden bg-stone-50 rounded-2xl p-3.5 border border-stone-200 space-y-2">
+                        <label for="cashChangeInput" class="block text-xs font-extrabold text-stone-800">
+                            Troco para quanto? *
+                        </label>
+                        <input type="text" id="cashChangeInput" placeholder="Ex: Troco para R$ 50,00 ou Não precisa de troco"
+                            class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-brand-red">
+                        <p class="text-[11px] text-stone-500">Informe o valor da nota para levarmos seu troco certinho.</p>
                     </div>
                 </div>
 
@@ -457,325 +475,12 @@
 
     <script>
         // =========================================================================
-        // TEXTURA PROCEDURAL DE MASSA FRITA CROCANTE PARA O PASTEL 3D
+        // DADOS DO CARDÁPIO - ZAMPI PASTELARIA (SABORES ORGANIZADOS POR CATEGORIA)
         // =========================================================================
-        function createFriedDoughTextures() {
-            const size = 512;
-            const colorCanvas = document.createElement("canvas");
-            colorCanvas.width = size;
-            colorCanvas.height = size;
-            const cCtx = colorCanvas.getContext("2d");
-
-            const bumpCanvas = document.createElement("canvas");
-            bumpCanvas.width = size;
-            bumpCanvas.height = size;
-            const bCtx = bumpCanvas.getContext("2d");
-
-            // Base dourada natural da massa frita
-            cCtx.fillStyle = "#e39822";
-            cCtx.fillRect(0, 0, size, size);
-
-            bCtx.fillStyle = "#808080";
-            bCtx.fillRect(0, 0, size, size);
-
-            // Granulação fina da farinha e micro-bolhas de fritura
-            for (let i = 0; i < 3200; i++) {
-                const x = Math.random() * size;
-                const y = Math.random() * size;
-                const r = 0.6 + Math.random() * 2.2;
-                const isLight = Math.random() > 0.45;
-                cCtx.fillStyle = isLight ? "rgba(253, 224, 138, 0.16)" : "rgba(180, 95, 12, 0.14)";
-                cCtx.beginPath();
-                cCtx.arc(x, y, r, 0, Math.PI * 2);
-                cCtx.fill();
-
-                bCtx.fillStyle = isLight ? "rgba(215, 215, 215, 0.22)" : "rgba(55, 55, 55, 0.2)";
-                bCtx.beginPath();
-                bCtx.arc(x, y, r, 0, Math.PI * 2);
-                bCtx.fill();
-            }
-
-            // Bolhas médias características de pastel frito na hora
-            for (let i = 0; i < 220; i++) {
-                const x = Math.random() * size;
-                const y = Math.random() * size;
-                const r = 3 + Math.random() * 9;
-
-                const grad = cCtx.createRadialGradient(x - r * 0.25, y - r * 0.25, r * 0.1, x, y, r);
-                grad.addColorStop(0, "rgba(255, 232, 163, 0.65)");
-                grad.addColorStop(0.65, "rgba(224, 145, 25, 0.35)");
-                grad.addColorStop(1, "rgba(161, 78, 8, 0.38)");
-                cCtx.fillStyle = grad;
-                cCtx.beginPath();
-                cCtx.arc(x, y, r, 0, Math.PI * 2);
-                cCtx.fill();
-
-                const bGrad = bCtx.createRadialGradient(x, y, 0, x, y, r);
-                bGrad.addColorStop(0, "rgba(255, 255, 255, 0.85)");
-                bGrad.addColorStop(0.75, "rgba(160, 160, 160, 0.4)");
-                bGrad.addColorStop(1, "rgba(90, 90, 90, 0.25)");
-                bCtx.fillStyle = bGrad;
-                bCtx.beginPath();
-                bCtx.arc(x, y, r, 0, Math.PI * 2);
-                bCtx.fill();
-            }
-
-            // Pontos levemente mais tostados da fritura artesanal
-            for (let i = 0; i < 45; i++) {
-                const x = Math.random() * size;
-                const y = Math.random() * size;
-                const r = 2 + Math.random() * 5;
-                cCtx.fillStyle = "rgba(146, 64, 14, 0.24)";
-                cCtx.beginPath();
-                cCtx.arc(x, y, r, 0, Math.PI * 2);
-                cCtx.fill();
-            }
-
-            const colorTex = new THREE.CanvasTexture(colorCanvas);
-            const bumpTex = new THREE.CanvasTexture(bumpCanvas);
-            colorTex.wrapS = colorTex.wrapT = THREE.RepeatWrapping;
-            bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
-
-            return { colorTex, bumpTex };
-        }
-
-        // =========================================================================
-        // PALCO 3D INTERATIVO (THREE.JS) - PASTEL ARTESANAL REALISTA EM 3D
-        // =========================================================================
-        function initHero3D() {
-            const container = document.getElementById("hero-canvas-container");
-            if (!container || typeof THREE === "undefined") return;
-
-            const scene = new THREE.Scene();
-
-            const camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 0.1, 100);
-            camera.position.set(0, 1.15, 4.95);
-            camera.lookAt(0, 0.05, 0);
-
-            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            renderer.setSize(container.clientWidth, container.clientHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.12;
-            container.prepend(renderer.domElement);
-
-            // Iluminação Realista de Estúdio Gastronômico
-            const ambientLight = new THREE.AmbientLight(0xfff6e5, 0.78);
-            scene.add(ambientLight);
-
-            const keyLight = new THREE.DirectionalLight(0xffe7ba, 1.9);
-            keyLight.position.set(3.5, 5.5, 5.5);
-            scene.add(keyLight);
-
-            const rimLight = new THREE.DirectionalLight(0xff6b4a, 0.95);
-            rimLight.position.set(-4.5, 2.5, -3.5);
-            scene.add(rimLight);
-
-            const warmFill = new THREE.PointLight(0xf59e0b, 0.95, 12);
-            warmFill.position.set(-1.5, -2.5, 3);
-            scene.add(warmFill);
-
-            // Grupo Principal do Pastel 3D
-            const pastelGroup = new THREE.Group();
-            scene.add(pastelGroup);
-
-            const { colorTex, bumpTex } = createFriedDoughTextures();
-
-            // 1. Corpo do Pastel de alta subdivisão com relevo orgânico de bolhas de fritura
-            const bodyGeo = new THREE.BoxGeometry(2.85, 1.62, 0.68, 72, 44, 16);
-            const posAttr = bodyGeo.attributes.position;
-            const v = new THREE.Vector3();
-
-            for (let i = 0; i < posAttr.count; i++) {
-                v.fromBufferAttribute(posAttr, i);
-                const nx = v.x / 1.425; // -1 a 1
-                const ny = v.y / 0.81;  // -1 a 1
-                const nz = v.z / 0.34;  // -1 a 1
-
-                // Área interna recheada vs borda achatada e selada
-                const innerMaskX = Math.max(0, 1 - Math.pow(Math.abs(nx), 2.6));
-                const innerMaskY = Math.max(0, 1 - Math.pow(Math.abs(ny), 2.6));
-                const bulge = innerMaskX * innerMaskY;
-
-                // Espessura base da borda selada + volume farto do recheio
-                let thickness = 0.032 + 0.38 * Math.pow(bulge, 0.58);
-
-                // Bolhas de fritura assimétricas e realistas na massa
-                const blister1 = Math.sin(v.x * 8.5 + v.y * 6.2) * Math.cos(v.y * 9.1 - v.x * 4.3);
-                const blister2 = Math.sin(v.x * 16.0 - v.y * 13.0) * 0.5;
-                const blister3 = Math.cos(v.x * 24.0 + v.y * 21.0) * 0.25;
-                const organicBlisters = Math.max(0, blister1 + blister2 + blister3) * 0.032 * bulge;
-
-                v.z = nz * (thickness + organicBlisters);
-
-                // Leve torção e ondulação natural de pastel artesanal feito na hora
-                v.z += Math.sin(nx * 2.2 + ny * 1.5) * 0.035;
-                v.y += Math.sin(nx * Math.PI) * 0.04;
-                v.x += Math.sin(ny * Math.PI) * 0.02;
-
-                posAttr.setXYZ(i, v.x, v.y, v.z);
-            }
-            bodyGeo.computeVertexNormals();
-
-            const doughMat = new THREE.MeshStandardMaterial({
-                map: colorTex,
-                bumpMap: bumpTex,
-                bumpScale: 0.042,
-                roughness: 0.36,
-                metalness: 0.04,
-            });
-            const pastelMesh = new THREE.Mesh(bodyGeo, doughMat);
-            pastelGroup.add(pastelMesh);
-
-            // 2. Borda frisada detalhada (recorte clássico de carretilha + marcas de garfo)
-            const crimpMat = new THREE.MeshStandardMaterial({
-                map: colorTex,
-                bumpMap: bumpTex,
-                bumpScale: 0.025,
-                color: 0xe29520,
-                roughness: 0.42,
-                metalness: 0.04
-            });
-
-            const toothGeo = new THREE.BoxGeometry(0.045, 0.14, 0.072);
-
-            // Frisado superior e inferior
-            for (let x = -1.34; x <= 1.34; x += 0.078) {
-                const curveY = Math.sin((x / 1.425) * Math.PI) * 0.04;
-
-                const topTooth = new THREE.Mesh(toothGeo, crimpMat);
-                topTooth.position.set(x, 0.76 + curveY, Math.sin(x * 2.2 + 1.5) * 0.032);
-                pastelGroup.add(topTooth);
-
-                const botTooth = new THREE.Mesh(toothGeo, crimpMat);
-                botTooth.position.set(x, -0.76 + curveY, Math.sin(x * 2.2 - 1.5) * 0.032);
-                pastelGroup.add(botTooth);
-            }
-
-            // Frisado lateral esquerdo e direito
-            for (let y = -0.70; y <= 0.70; y += 0.078) {
-                const curveX = Math.sin((y / 0.81) * Math.PI) * 0.02;
-
-                const leftTooth = new THREE.Mesh(toothGeo, crimpMat);
-                leftTooth.rotation.z = Math.PI / 2;
-                leftTooth.position.set(-1.37 + curveX, y, Math.sin(-2.2 + y * 1.5) * 0.032);
-                pastelGroup.add(leftTooth);
-
-                const rightTooth = new THREE.Mesh(toothGeo, crimpMat);
-                rightTooth.rotation.z = Math.PI / 2;
-                rightTooth.position.set(1.37 + curveX, y, Math.sin(2.2 + y * 1.5) * 0.032);
-                pastelGroup.add(rightTooth);
-            }
-
-            // 3. Sombra suave projetada abaixo do pastel para profundidade realista
-            const shadowCanvas = document.createElement("canvas");
-            shadowCanvas.width = 256;
-            shadowCanvas.height = 128;
-            const sCtx = shadowCanvas.getContext("2d");
-            const sGrad = sCtx.createRadialGradient(128, 64, 12, 128, 64, 115);
-            sGrad.addColorStop(0, "rgba(25, 8, 5, 0.45)");
-            sGrad.addColorStop(0.6, "rgba(25, 8, 5, 0.18)");
-            sGrad.addColorStop(1, "rgba(25, 8, 5, 0)");
-            sCtx.fillStyle = sGrad;
-            sCtx.fillRect(0, 0, 256, 128);
-
-            const shadowTex = new THREE.CanvasTexture(shadowCanvas);
-            const shadowPlane = new THREE.Mesh(
-                new THREE.PlaneGeometry(3.4, 1.5),
-                new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
-            );
-            shadowPlane.rotation.x = -Math.PI / 2;
-            shadowPlane.position.y = -1.08;
-            scene.add(shadowPlane);
-
-            // Interação Touch e Mouse para girar o Pastel 3D
-            let isDragging = false;
-            let prevX = 0;
-            let prevY = 0;
-            let targetRotY = -0.28;
-            let targetRotX = 0.14;
-
-            container.addEventListener("mousedown", (e) => {
-                isDragging = true;
-                prevX = e.clientX;
-                prevY = e.clientY;
-            });
-
-            window.addEventListener("mouseup", () => {
-                isDragging = false;
-            });
-
-            window.addEventListener("mousemove", (e) => {
-                if (!isDragging) return;
-                const dx = e.clientX - prevX;
-                const dy = e.clientY - prevY;
-                targetRotY += dx * 0.012;
-                targetRotX = Math.max(-0.6, Math.min(0.6, targetRotX + dy * 0.008));
-                prevX = e.clientX;
-                prevY = e.clientY;
-            });
-
-            container.addEventListener("touchstart", (e) => {
-                if (e.touches.length === 1) {
-                    isDragging = true;
-                    prevX = e.touches[0].clientX;
-                    prevY = e.touches[0].clientY;
-                }
-            }, { passive: true });
-
-            container.addEventListener("touchend", () => {
-                isDragging = false;
-            });
-
-            container.addEventListener("touchmove", (e) => {
-                if (!isDragging || e.touches.length !== 1) return;
-                const dx = e.touches[0].clientX - prevX;
-                const dy = e.touches[0].clientY - prevY;
-                targetRotY += dx * 0.014;
-                targetRotX = Math.max(-0.6, Math.min(0.6, targetRotX + dy * 0.008));
-                prevX = e.touches[0].clientX;
-                prevY = e.touches[0].clientY;
-            }, { passive: true });
-
-            // Responsividade ao redimensionar tela
-            window.addEventListener("resize", () => {
-                if (!container) return;
-                camera.aspect = container.clientWidth / container.clientHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(container.clientWidth, container.clientHeight);
-            });
-
-            // Loop de Animação
-            const clock = new THREE.Clock();
-            function animate() {
-                requestAnimationFrame(animate);
-                const elapsed = clock.getElapsedTime();
-
-                if (!isDragging) {
-                    targetRotY += 0.0055;
-                }
-
-                pastelGroup.rotation.y += (targetRotY - pastelGroup.rotation.y) * 0.1;
-                pastelGroup.rotation.x += (targetRotX - pastelGroup.rotation.x) * 0.1;
-                const floatOffset = Math.sin(elapsed * 2.0) * 0.065;
-                pastelGroup.position.y = floatOffset + 0.06;
-                pastelGroup.rotation.z = Math.sin(elapsed * 1.3) * 0.035;
-
-                // Sombra acompanha suavemente a flutuação
-                const shadowScale = 1 - floatOffset * 0.35;
-                shadowPlane.scale.set(shadowScale, shadowScale, 1);
-
-                renderer.render(scene, camera);
-            }
-            animate();
-        }
-
-        // =========================================================================
-        // DADOS DO CARDÁPIO - ZAMPI PASTELARIA (27 SABORES ORGANIZADOS POR CATEGORIA)
-        // =========================================================================
-        const WHATSAPP_NUMBER = "5519991160218";
-        const PIX_KEY = "34865024840";
-        const DELIVERY_FEE = 5.00;
+        const WHATSAPP_NUMBER = "554384910448";
+        const PIX_KEY = "34065024840";
+        const DELIVERY_FEE = 3.00;
+        const FREE_DELIVERY_MIN_PASTEIS = 5;
 
         const MENU_ITEMS = [
             // CATEGORIA 1: CARNE
@@ -792,7 +497,7 @@
                 number: "02",
                 category: "Carne",
                 name: "Carne com Azeitona",
-                description: "Carne moída bem temperada com azeitonas verdes fatiadas.",
+                description: "Carne moída selecionada com azeitonas verdes fatiadas.",
                 price: 16.50
             },
             {
@@ -800,7 +505,7 @@
                 number: "03",
                 category: "Carne",
                 name: "Carne com Queijo",
-                description: "Carne moída suculenta coberta com queijo mussarela derretido.",
+                description: "Carne moída selecionada coberta com queijo mussarela.",
                 price: 17.00
             },
             {
@@ -808,7 +513,7 @@
                 number: "04",
                 category: "Carne",
                 name: "Carne com Ovo",
-                description: "Carne moída temperada acompanhada de ovo cozido picado.",
+                description: "Carne moída selecioanda e ovo cozido picado.",
                 price: 16.50
             },
             {
@@ -816,7 +521,7 @@
                 number: "05",
                 category: "Carne",
                 name: "Carne com Queijo e Ovo",
-                description: "Carne moída selecionada, mussarela derretida e ovo picado.",
+                description: "Carne moída selecionada, queijo mussarela e ovo picado.",
                 price: 18.00
             },
 
@@ -825,8 +530,8 @@
                 id: 6,
                 number: "06",
                 category: "Frango",
-                name: "Frango com Catupiry",
-                description: "Peito de frango desfiado e temperado com legítimo Catupiry cremoso.",
+                name: "Frango com Requeijão",
+                description: "Frango desfiado com requeijão cremoso.",
                 price: 16.00
             },
             {
@@ -834,7 +539,7 @@
                 number: "07",
                 category: "Frango",
                 name: "Frango com Queijo",
-                description: "Frango desfiado suculento com generosa camada de queijo mussarela.",
+                description: "Frango desfiado com queijo mussarela.",
                 price: 17.00
             },
             {
@@ -842,7 +547,7 @@
                 number: "08",
                 category: "Frango",
                 name: "Da Casa",
-                description: "Frango desfiado, cubos de bacon crocante e Catupiry cremoso.",
+                description: "Frango desfiado, cubos de bacon e requeijão cremoso.",
                 price: 18.00
             },
             {
@@ -850,7 +555,7 @@
                 number: "09",
                 category: "Frango",
                 name: "Brasileiro",
-                description: "Frango desfiado, milho verde, bacon crocante e Catupiry.",
+                description: "Frango desfiado, milho, bacon crocante e requeijão.",
                 price: 18.50
             },
             {
@@ -858,7 +563,7 @@
                 number: "10",
                 category: "Frango",
                 name: "Frango com Cheddar",
-                description: "Peito de frango desfiado finalizado com cheddar cremoso intenso.",
+                description: "Frango desfiado, com cheddar cremoso.",
                 price: 17.00
             },
             {
@@ -866,7 +571,7 @@
                 number: "16",
                 category: "Frango",
                 name: "Frango, Azeitona, Bacon e Queijo",
-                description: "Frango desfiado, azeitona verde, bacon crocante e mussarela.",
+                description: "Frango desfiado, azeitona verde, bacon crocante e queijo mussarela.",
                 price: 18.00
             },
 
@@ -876,7 +581,7 @@
                 number: "11",
                 category: "Queijos & Tradicionais",
                 name: "Tradicional",
-                description: "O clássico: presunto fatiado de primeira e queijo mussarela.",
+                description: "O clássico: Presunto e Queijo Mussarela.",
                 price: 16.00
             },
             {
@@ -884,7 +589,7 @@
                 number: "12",
                 category: "Queijos & Tradicionais",
                 name: "Pizza",
-                description: "Presunto, orégano, rodelas de tomate fresco e queijo mussarela.",
+                description: "Presunto, orégano, tomate fresco e queijo mussarela.",
                 price: 16.00
             },
             {
@@ -892,7 +597,7 @@
                 number: "13",
                 category: "Queijos & Tradicionais",
                 name: "Queijo",
-                description: "Recheio generoso de queijo mussarela derretido.",
+                description: "Recheio generoso de queijo mussarela.",
                 price: 16.00
             },
             {
@@ -900,7 +605,7 @@
                 number: "14",
                 category: "Queijos & Tradicionais",
                 name: "Dois Queijos",
-                description: "Combinação cremosa de queijo mussarela com Catupiry.",
+                description: "Combinação cremosa de queijo mussarela com requeijão.",
                 price: 16.00
             },
             {
@@ -908,7 +613,7 @@
                 number: "15",
                 category: "Queijos & Tradicionais",
                 name: "Três Queijos",
-                description: "Tripla camada de queijo mussarela, Catupiry e cheddar.",
+                description: "Queijo mussarela, requeijão e cheddar.",
                 price: 17.00
             },
             {
@@ -916,7 +621,7 @@
                 number: "23",
                 category: "Queijos & Tradicionais",
                 name: "Queijo com Bacon",
-                description: "Queijo mussarela derretido com pedaços de bacon crocante.",
+                description: "Queijo mussarela com pedaços de bacon crocante.",
                 price: 16.00
             },
             {
@@ -924,7 +629,7 @@
                 number: "24",
                 category: "Queijos & Tradicionais",
                 name: "Queijo com Milho",
-                description: "Queijo mussarela derretido acompanhado de milho verde doce.",
+                description: "Queijo mussarela com milho.",
                 price: 15.50
             },
             {
@@ -932,7 +637,7 @@
                 number: "25",
                 category: "Queijos & Tradicionais",
                 name: "Corn Bacon",
-                description: "Queijo mussarela, milho verde e bacon crocante.",
+                description: "Queijo mussarela, milho e bacon crocante.",
                 price: 16.50
             },
 
@@ -942,7 +647,7 @@
                 number: "17",
                 category: "Gourmet & Lanches",
                 name: "Pastel X-Burguer",
-                description: "2 hambúrgueres suculentos, presunto, bacon crocante e queijo.",
+                description: "2 hambúrgueres , presunto, bacon crocante e queijo mussarela.",
                 price: 16.00
             },
             {
@@ -950,7 +655,7 @@
                 number: "18",
                 category: "Gourmet & Lanches",
                 name: "Pastel Burguer Cheddar",
-                description: "2 hambúrgueres suculentos, presunto, bacon crocante e cheddar.",
+                description: "2 hambúrgueres , presunto, bacon crocante e cheddar.",
                 price: 15.50
             },
             {
@@ -958,7 +663,7 @@
                 number: "19",
                 category: "Gourmet & Lanches",
                 name: "Pastel X-Egg",
-                description: "2 hambúrgueres suculentos, queijo mussarela, bacon e ovo.",
+                description: "2 hambúrgueres , queijo mussarela, bacon e ovo.",
                 price: 16.00
             },
             {
@@ -966,7 +671,7 @@
                 number: "20",
                 category: "Gourmet & Lanches",
                 name: "Pastel Dog",
-                description: "Purê de batata cremoso, salsicha, batata palha e queijo.",
+                description: "Purê de batata cremoso, 2 salsichas, batata palha e queijo mussarela.",
                 price: 15.00
             },
             {
@@ -974,7 +679,7 @@
                 number: "21",
                 category: "Gourmet & Lanches",
                 name: "Americano",
-                description: "Carne moída, frango desfiado, bacon crocante e cheddar.",
+                description: "Carne moída selecionada, frango desfiado, bacon crocante e cheddar.",
                 price: 16.00
             },
             {
@@ -994,6 +699,27 @@
                 price: 18.00
             },
 
+            // CATEGORIA 5: DOCES
+            {
+                id: 28,
+                number: "28",
+                category: "Doces",
+                name: "Pastel de Nutella",
+                description: "Nutella Original na massa de 20cm.",
+                price: 19.50
+            },
+
+            // CATEGORIA 6: BEBIDAS
+            {
+                id: 29,
+                number: "29",
+                category: "Bebidas",
+                name: "Coca Lata 350ml",
+                description: "Refrigerante Coca-Cola lata 350ml bem gelada.",
+                price: 6.00,
+                isDrink: true
+            },
+
             // ÚNICO ESPECIAL SEPARADO SOZINHO: MONTE SEU PASTEL (#26)
             {
                 id: 26,
@@ -1011,7 +737,9 @@
             "Carne",
             "Frango",
             "Queijos & Tradicionais",
-            "Gourmet & Lanches",
+            "Gourmet & Pastéis-Lanches",
+            "Doces",
+            "Bebidas",
             "Monte Seu Pastel"
         ];
 
@@ -1043,6 +771,7 @@
         let currentModalItem = null;
         let currentModalQty = 1;
         let selectedIngredients = [];
+        let selectedPaymentMethod = "PIX";
 
         function formatBRL(value) {
             return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -1273,6 +1002,9 @@
             document.getElementById("modalItemDesc").textContent = item.description;
             document.getElementById("modalItemUnitPrice").textContent = formatBRL(item.price);
             document.getElementById("itemObsInput").value = "";
+            document.getElementById("itemObsInput").placeholder = item.isDrink
+                ? "Ex: Com gelo e limão, bem gelada..."
+                : "Ex: Tirar azeitona, cortar ao meio, bem recheado...";
             updateModalItemTotals();
 
             document.getElementById("itemModal").classList.remove("hidden");
@@ -1306,7 +1038,8 @@
                 name: currentModalItem.name,
                 qty: currentModalQty,
                 obs: obs,
-                unitPrice: currentModalItem.price
+                unitPrice: currentModalItem.price,
+                isDrink: !!currentModalItem.isDrink
             });
 
             const addedName = currentModalItem.name;
@@ -1400,7 +1133,8 @@
                 name: "Monte Seu Pastel (4 Ingredientes)",
                 qty: 1,
                 obs: fullObs,
-                unitPrice: 19.50
+                unitPrice: 19.50,
+                isDrink: false
             });
 
             closeCustomModal();
@@ -1413,9 +1147,12 @@
         // =========================================================================
         function getCartTotals() {
             const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            const totalPasteisQty = cart.reduce((acc, item) => acc + (item.isDrink ? 0 : item.qty), 0);
             const subtotal = cart.reduce((acc, item) => acc + (item.unitPrice * item.qty), 0);
-            const grandTotal = subtotal + DELIVERY_FEE;
-            return { totalQty, subtotal, grandTotal };
+            const isFreeDelivery = totalPasteisQty > FREE_DELIVERY_MIN_PASTEIS;
+            const currentDeliveryFee = isFreeDelivery ? 0 : DELIVERY_FEE;
+            const grandTotal = subtotal + currentDeliveryFee;
+            return { totalQty, totalPasteisQty, subtotal, isFreeDelivery, currentDeliveryFee, grandTotal };
         }
 
         function updateCartUI() {
@@ -1438,6 +1175,26 @@
             }
         }
 
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            const pixBtn = document.getElementById("payPixBtn");
+            const cashBtn = document.getElementById("payCashBtn");
+            const pixSection = document.getElementById("pixPaymentSection");
+            const cashSection = document.getElementById("cashPaymentSection");
+
+            if (method === "PIX") {
+                pixBtn.className = "py-3 px-3 rounded-xl border-2 border-brand-red bg-red-50/70 text-brand-red font-extrabold text-sm flex items-center justify-center gap-2 transition-all";
+                cashBtn.className = "py-3 px-3 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 font-bold text-sm flex items-center justify-center gap-2 transition-all";
+                pixSection.classList.remove("hidden");
+                cashSection.classList.add("hidden");
+            } else {
+                cashBtn.className = "py-3 px-3 rounded-xl border-2 border-brand-red bg-red-50/70 text-brand-red font-extrabold text-sm flex items-center justify-center gap-2 transition-all";
+                pixBtn.className = "py-3 px-3 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 font-bold text-sm flex items-center justify-center gap-2 transition-all";
+                cashSection.classList.remove("hidden");
+                pixSection.classList.add("hidden");
+            }
+        }
+
         function openCartModal() {
             if (cart.length === 0) {
                 showToast("Sua sacolinha está vazia. Escolha um pastel!");
@@ -1453,10 +1210,12 @@
 
         function renderCartItems() {
             const list = document.getElementById("cartItemsList");
-            const { totalQty, subtotal, grandTotal } = getCartTotals();
+            const { totalQty, subtotal, isFreeDelivery, currentDeliveryFee, grandTotal } = getCartTotals();
 
             document.getElementById("summaryQty").textContent = totalQty;
             document.getElementById("summarySubtotal").textContent = formatBRL(subtotal);
+            document.getElementById("summaryDeliveryFee").textContent = isFreeDelivery ? "GRÁTIS" : formatBRL(currentDeliveryFee);
+            document.getElementById("freeDeliveryBadge").classList.toggle("hidden", !isFreeDelivery);
             document.getElementById("summaryGrandTotal").textContent = formatBRL(grandTotal);
             document.getElementById("pixTotalHighlight").textContent = formatBRL(grandTotal);
 
@@ -1519,9 +1278,9 @@
 
             try {
                 document.execCommand("copy");
-                showToast("Chave PIX (34865024840) copiada!");
+                showToast(`Chave PIX (${PIX_KEY}) copiada!`);
             } catch (err) {
-                showToast("Chave PIX: 34865024840");
+                showToast(`Chave PIX: ${PIX_KEY}`);
             }
 
             document.body.removeChild(tempInput);
@@ -1532,11 +1291,13 @@
             const addressInput = document.getElementById("customerAddress");
             const refInput = document.getElementById("customerReference");
             const generalObsInput = document.getElementById("orderGeneralObs");
+            const cashChangeInput = document.getElementById("cashChangeInput");
 
             const name = nameInput.value.trim();
             const address = addressInput.value.trim();
             const reference = refInput.value.trim();
             const generalObs = generalObsInput.value.trim();
+            const cashChange = cashChangeInput.value.trim();
 
             if (!name) {
                 nameInput.focus();
@@ -1550,7 +1311,13 @@
                 return;
             }
 
-            const { totalQty, subtotal, grandTotal } = getCartTotals();
+            if (selectedPaymentMethod === "Dinheiro" && !cashChange) {
+                cashChangeInput.focus();
+                showToast("Por favor, informe o troco para quanto.");
+                return;
+            }
+
+            const { totalQty, totalPasteisQty, subtotal, isFreeDelivery, currentDeliveryFee, grandTotal } = getCartTotals();
 
             const now = new Date();
             const dateStr = now.toLocaleDateString("pt-BR");
@@ -1579,9 +1346,9 @@
             });
 
             comanda += "--------------------------------\n";
-            comanda += `Qtd. Total: *${totalQty} pastel(is)*\n`;
-            comanda += `Subtotal Pastéis: *${formatBRL(subtotal)}*\n`;
-            comanda += `Taxa de Entrega: *R$ 5,00*\n`;
+            comanda += `Qtd. Total: *${totalQty} item(ns)* (${totalPasteisQty} pastel(is))\n`;
+            comanda += `Subtotal: *${formatBRL(subtotal)}*\n`;
+            comanda += `Taxa de Entrega: *${isFreeDelivery ? "GRÁTIS (Acima de 5 pastéis)" : formatBRL(currentDeliveryFee)}*\n`;
             comanda += `*VALOR TOTAL: ${formatBRL(grandTotal)}*\n`;
             comanda += "--------------------------------\n";
             comanda += "*DADOS PARA ENTREGA:*\n";
@@ -1594,8 +1361,14 @@
                 comanda += `Obs. Geral: _${generalObs}_\n`;
             }
             comanda += "--------------------------------\n";
-            comanda += "*PAGAMENTO VIA PIX:*\n";
-            comanda += `Chave CPF: *${PIX_KEY}*\n`;
+            comanda += "*FORMA DE PAGAMENTO:*\n";
+            if (selectedPaymentMethod === "PIX") {
+                comanda += `Método: *PIX*\n`;
+                comanda += `Chave CPF: *${PIX_KEY}*\n`;
+            } else {
+                comanda += `Método: *Dinheiro*\n`;
+                comanda += `Troco para: *${cashChange}*\n`;
+            }
             comanda += "================================\n";
             comanda += "_Pedido enviado pelo Cardápio Digital_";
 
@@ -1618,8 +1391,10 @@
             document.getElementById("customerAddress").value = "";
             document.getElementById("customerReference").value = "";
             document.getElementById("orderGeneralObs").value = "";
+            document.getElementById("cashChangeInput").value = "";
             document.getElementById("itemObsInput").value = "";
             document.getElementById("customObsInput").value = "";
+            selectPaymentMethod("PIX");
 
             closeCartModal();
             closeItemModal();
@@ -1628,6 +1403,316 @@
 
             window.scrollTo({ top: 0, behavior: "smooth" });
             showToast("Pedido enviado! Cardápio zerado para um novo pedido.");
+        }
+
+        // =========================================================================
+        // PALCO 3D INTERATIVO REALISTA (THREE.JS - PASTEL ARTESANAL CROCANTE)
+        // =========================================================================
+        function createFriedDoughTextures() {
+            const size = 512;
+            const colorCanvas = document.createElement("canvas");
+            colorCanvas.width = size;
+            colorCanvas.height = size;
+            const ctx = colorCanvas.getContext("2d");
+
+            const bumpCanvas = document.createElement("canvas");
+            bumpCanvas.width = size;
+            bumpCanvas.height = size;
+            const bctx = bumpCanvas.getContext("2d");
+
+            // Base dourada de massa frita
+            const grad = ctx.createLinearGradient(0, 0, size, size);
+            grad.addColorStop(0, "#E5A132");
+            grad.addColorStop(0.5, "#D98E24");
+            grad.addColorStop(1, "#C97C18");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, size, size);
+
+            bctx.fillStyle = "#808080";
+            bctx.fillRect(0, 0, size, size);
+
+            // Granulação fina da farinha e fritura
+            for (let i = 0; i < 4500; i++) {
+                const x = Math.random() * size;
+                const y = Math.random() * size;
+                const r = 0.6 + Math.random() * 1.4;
+                ctx.fillStyle = Math.random() > 0.5 ? "rgba(255, 224, 150, 0.14)" : "rgba(145, 75, 10, 0.12)";
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Bolhas orgânicas características de pastel feito na hora
+            for (let i = 0; i < 160; i++) {
+                const x = Math.random() * size;
+                const y = Math.random() * size;
+                const rx = 4 + Math.random() * 15;
+                const ry = rx * (0.65 + Math.random() * 0.55);
+                const angle = Math.random() * Math.PI;
+
+                // Cor da bolha (centro levemente mais claro e borda tostada)
+                const bGrad = ctx.createRadialGradient(x - rx * 0.2, y - ry * 0.2, 1, x, y, rx);
+                bGrad.addColorStop(0, "rgba(253, 214, 132, 0.55)");
+                bGrad.addColorStop(0.7, "rgba(218, 142, 34, 0.35)");
+                bGrad.addColorStop(1, "rgba(155, 82, 14, 0.42)");
+
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.fillStyle = bGrad;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // Relevo correspondente no bumpMap
+                const hGrad = bctx.createRadialGradient(x, y, 1, x, y, rx);
+                hGrad.addColorStop(0, "rgba(255, 255, 255, 0.85)");
+                hGrad.addColorStop(0.75, "rgba(190, 190, 190, 0.4)");
+                hGrad.addColorStop(1, "rgba(95, 95, 95, 0.3)");
+
+                bctx.save();
+                bctx.translate(x, y);
+                bctx.rotate(angle);
+                bctx.fillStyle = hGrad;
+                bctx.beginPath();
+                bctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+                bctx.fill();
+                bctx.restore();
+            }
+
+            const colorTex = new THREE.CanvasTexture(colorCanvas);
+            colorTex.wrapS = colorTex.wrapT = THREE.RepeatWrapping;
+            colorTex.repeat.set(1.5, 1.5);
+
+            const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+            bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
+            bumpTex.repeat.set(1.5, 1.5);
+
+            return { colorTex, bumpTex };
+        }
+
+        function initHero3D() {
+            const container = document.getElementById("hero-canvas-container");
+            if (!container || typeof THREE === "undefined") return;
+
+            const scene = new THREE.Scene();
+
+            const width = container.clientWidth || 360;
+            const height = container.clientHeight || 230;
+            const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+            camera.position.set(0, 1.15, 5.4);
+            camera.lookAt(0, -0.05, 0);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.12;
+            container.appendChild(renderer.domElement);
+
+            // Iluminação realista de estúdio gastronômico
+            const ambientLight = new THREE.AmbientLight(0xfff5e4, 0.85);
+            scene.add(ambientLight);
+
+            const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.45);
+            keyLight.position.set(3.8, 5.2, 4.5);
+            scene.add(keyLight);
+
+            const warmFillLight = new THREE.DirectionalLight(0xfbbf24, 0.65);
+            warmFillLight.position.set(-4.2, 1.8, 2.5);
+            scene.add(warmFillLight);
+
+            const rimLight = new THREE.DirectionalLight(0xffedd5, 0.75);
+            rimLight.position.set(0, 3.2, -4.5);
+            scene.add(rimLight);
+
+            const { colorTex, bumpTex } = createFriedDoughTextures();
+
+            // Grupo principal do pastel artesanal
+            const pastelGroup = new THREE.Group();
+
+            // Corpo do pastel com aba achatada nas extremidades e centro estufado de recheio
+            const bodyGeom = new THREE.BoxGeometry(2.95, 1.58, 0.68, 44, 28, 16);
+            const pos = bodyGeom.attributes.position;
+
+            for (let i = 0; i < pos.count; i++) {
+                const x = pos.getX(i);
+                const y = pos.getY(i);
+                const z = pos.getZ(i);
+
+                const nx = x / 1.475; // -1 a 1
+                const ny = y / 0.79;  // -1 a 1
+
+                // Máscara suave do recheio interno (zera nas bordas seladas)
+                const coreX = Math.max(0, 1 - Math.pow(Math.abs(nx), 2.3));
+                const coreY = Math.max(0, 1 - Math.pow(Math.abs(ny), 2.3));
+                const puff = coreX * coreY;
+
+                // Ondulações naturais e bolhas macro na massa
+                const organicWave =
+                    Math.sin(x * 4.5 + y * 3.2) * 0.024 * puff +
+                    Math.cos(x * 8.0 - y * 6.5) * 0.014 * puff;
+
+                // Espessura fina nas bordas (0.045) e estufada no centro
+                const newZ = z * (0.11 + 1.05 * puff) + Math.sign(z || 1) * organicWave;
+
+                // Leve curvatura orgânica na silhueta
+                const curveY = y - Math.pow(nx, 2) * 0.04;
+
+                pos.setXYZ(i, x, curveY, newZ);
+            }
+            bodyGeom.computeVertexNormals();
+
+            const doughMat = new THREE.MeshStandardMaterial({
+                map: colorTex,
+                bumpMap: bumpTex,
+                bumpScale: 0.032,
+                color: 0xffffff,
+                roughness: 0.56,
+                metalness: 0.03
+            });
+
+            const pastelBody = new THREE.Mesh(bodyGeom, doughMat);
+            pastelGroup.add(pastelBody);
+
+            // Borda frisada artesanal (marcas de carretilha/garfo em toda a volta)
+            const edgeMat = new THREE.MeshStandardMaterial({
+                map: colorTex,
+                bumpMap: bumpTex,
+                bumpScale: 0.02,
+                color: 0xf4c26b,
+                roughness: 0.5,
+                metalness: 0.04
+            });
+
+            const crimpRidgeGeom = new THREE.BoxGeometry(0.034, 0.14, 0.085);
+
+            // Frisos superiores e inferiores
+            for (let x = -1.42; x <= 1.42; x += 0.068) {
+                const topCrimp = new THREE.Mesh(crimpRidgeGeom, edgeMat);
+                topCrimp.position.set(x, 0.74 - Math.pow(x / 1.475, 2) * 0.04, 0);
+                pastelGroup.add(topCrimp);
+
+                const botCrimp = new THREE.Mesh(crimpRidgeGeom, edgeMat);
+                botCrimp.position.set(x, -0.74 - Math.pow(x / 1.475, 2) * 0.04, 0);
+                pastelGroup.add(botCrimp);
+            }
+
+            // Frisos laterais esquerdo e direito
+            const sideCrimpGeom = new THREE.BoxGeometry(0.14, 0.034, 0.085);
+            for (let y = -0.68; y <= 0.68; y += 0.068) {
+                const leftCrimp = new THREE.Mesh(sideCrimpGeom, edgeMat);
+                leftCrimp.position.set(-1.42, y - 0.04, 0);
+                pastelGroup.add(leftCrimp);
+
+                const rightCrimp = new THREE.Mesh(sideCrimpGeom, edgeMat);
+                rightCrimp.position.set(1.42, y - 0.04, 0);
+                pastelGroup.add(rightCrimp);
+            }
+
+            // Sombra suave projetada abaixo do pastel
+            const shadowCanvas = document.createElement("canvas");
+            shadowCanvas.width = 256;
+            shadowCanvas.height = 128;
+            const sctx = shadowCanvas.getContext("2d");
+            const sGrad = sctx.createRadialGradient(128, 64, 10, 128, 64, 115);
+            sGrad.addColorStop(0, "rgba(35, 10, 5, 0.45)");
+            sGrad.addColorStop(1, "rgba(35, 10, 5, 0)");
+            sctx.fillStyle = sGrad;
+            sctx.fillRect(0, 0, 256, 128);
+
+            const shadowTex = new THREE.CanvasTexture(shadowCanvas);
+            const shadowPlane = new THREE.Mesh(
+                new THREE.PlaneGeometry(3.4, 1.5),
+                new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+            );
+            shadowPlane.rotation.x = -Math.PI / 2;
+            shadowPlane.position.y = -1.08;
+            scene.add(shadowPlane);
+
+            pastelGroup.rotation.x = -0.14;
+            pastelGroup.rotation.y = 0.28;
+            pastelGroup.rotation.z = 0.05;
+            scene.add(pastelGroup);
+
+            // Controle interativo por toque e mouse
+            let isDragging = false;
+            let prevX = 0;
+            let prevY = 0;
+            let velX = 0.0055;
+            let velY = 0;
+
+            const onPointerDown = (clientX, clientY) => {
+                isDragging = true;
+                prevX = clientX;
+                prevY = clientY;
+            };
+
+            const onPointerMove = (clientX, clientY) => {
+                if (!isDragging) return;
+                const dx = clientX - prevX;
+                const dy = clientY - prevY;
+                velX = dx * 0.011;
+                velY = dy * 0.007;
+                pastelGroup.rotation.y += velX;
+                pastelGroup.rotation.x = Math.max(-0.55, Math.min(0.45, pastelGroup.rotation.x + velY));
+                prevX = clientX;
+                prevY = clientY;
+            };
+
+            const onPointerUp = () => {
+                isDragging = false;
+            };
+
+            container.addEventListener("mousedown", (e) => onPointerDown(e.clientX, e.clientY));
+            window.addEventListener("mousemove", (e) => onPointerMove(e.clientX, e.clientY));
+            window.addEventListener("mouseup", onPointerUp);
+
+            container.addEventListener("touchstart", (e) => {
+                if (e.touches.length === 1) {
+                    onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            container.addEventListener("touchmove", (e) => {
+                if (e.touches.length === 1) {
+                    onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            container.addEventListener("touchend", onPointerUp);
+
+            window.addEventListener("resize", () => {
+                if (!container) return;
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+
+            // Loop de animação suave
+            const clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const t = clock.getElapsedTime();
+
+                if (!isDragging) {
+                    pastelGroup.rotation.y += velX;
+                    velX = velX * 0.96 + 0.0055 * 0.04;
+                }
+
+                // Flutuação leve e respiração da sombra
+                const floatY = Math.sin(t * 2.1) * 0.055;
+                pastelGroup.position.y = floatY;
+                const shadowScale = 1 - floatY * 0.6;
+                shadowPlane.scale.set(shadowScale, shadowScale, 1);
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
         }
 
         let toastTimeout;
