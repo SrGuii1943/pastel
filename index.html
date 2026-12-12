@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Zampi Pastelaria | Experiência Gourmet 3D</title>
+    <title>Zampi Pastelaria | A Melhor do Paraná</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +66,7 @@
         #hero-canvas-container {
             position: relative;
             width: 100%;
-            height: 230px;
+            height: 225px;
             touch-action: pan-y;
             cursor: grab;
         }
@@ -135,32 +135,42 @@
         <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-brand-yellow/20 blur-3xl pointer-events-none"></div>
         <div class="absolute -left-16 bottom-10 w-56 h-56 rounded-full bg-black/35 blur-2xl pointer-events-none"></div>
 
-        <div class="max-w-lg mx-auto px-5 pt-6 pb-2 relative z-10">
-            <!-- Selo Oficial de Tradição -->
-            <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="inline-flex items-center bg-black/35 backdrop-blur-xs border border-brand-yellow/40 px-3 py-1 rounded-full shadow-sm">
-                    <span class="text-[10.5px] font-bold tracking-wide uppercase text-brand-gold">
-                        Mais de 10 anos de experiência com pastéis gourmet
+        <div class="max-w-lg mx-auto px-4 sm:px-5 pt-5 pb-2 relative z-10">
+            <!-- Selo Oficial de Tradição + Contador Discreto de Sabores -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="inline-flex items-center bg-black/35 backdrop-blur-xs border border-brand-yellow/40 px-2.5 py-1 rounded-full shadow-sm">
+                    <span class="text-[10px] sm:text-[10.5px] font-bold tracking-wide uppercase text-brand-gold">
+                        +10 anos de experiência gourmet
+                    </span>
+                </div>
+
+                <!-- Contador Automático de Pastéis Totais no Cardápio -->
+                <div class="inline-flex items-center gap-1.5 bg-brand-gold/20 backdrop-blur-xs border border-brand-gold/60 px-2.5 py-1 rounded-full shadow-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse"></span>
+                    <span class="text-[10px] sm:text-[11px] font-extrabold text-white tracking-wide">
+                        <strong id="totalPasteisCounter" class="text-brand-gold font-black">0</strong> Sabores de Pastéis
                     </span>
                 </div>
             </div>
 
             <!-- Título Principal & Selo Montado na Hora -->
-            <div class="flex items-start justify-between gap-3">
-                <div>
-                    <h1 class="font-brand text-3xl sm:text-4xl font-black tracking-tight leading-tight text-white drop-shadow-sm">
+            <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0">
+                    <h1 class="font-brand text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white drop-shadow-sm">
                         Zampi Pastelaria
                     </h1>
-                    <p class="text-xs font-semibold tracking-widest uppercase text-brand-gold/90 mt-1">
+                    <p class="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-brand-gold/90 mt-1">
                         Tradição &amp; Sabor Artesanal
                     </p>
                 </div>
 
                 <div class="text-right shrink-0">
-                    <span class="inline-flex items-center bg-brand-gold text-brand-ink text-[11px] font-black px-3 py-1.5 rounded-xl shadow-lg uppercase tracking-wider">
-                        Feito na Hora
+                    <span class="inline-flex items-center bg-brand-gold text-brand-ink text-[10px] sm:text-[11px] font-black px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl shadow-lg uppercase tracking-wider">
+                        Feito e frito na Hora
                     </span>
-                    <p class="text-[11px] text-white/85 mt-1.5 font-semibold">Entrega: R$ 3,00 (Grátis acima de 5 pastéis)</p>
+                    <p class="text-[10px] sm:text-[11px] text-white/90 mt-1.5 font-semibold leading-tight">
+                        Entrega: R$ 3,00<br class="sm:hidden"> <span class="text-brand-gold">(Entrega grátis a partir de 5 pastéis)</span>
+                    </p>
                 </div>
             </div>
         </div>
@@ -213,7 +223,7 @@
         <div class="max-w-lg mx-auto pointer-events-auto">
             <button onclick="openCartModal()" id="openCartBtn" class="w-full bg-gradient-to-r from-brand-redDark to-brand-red hover:brightness-110 active:scale-[0.99] text-white rounded-2xl p-3.5 shadow-2xl shadow-brand-red/30 flex items-center justify-between transition-all border border-white/15">
                 <div class="flex items-center gap-3">
-                    <div class="bg-brand-gold text-brand-ink font-black w-10 h-10 rounded-xl flex items-center justify-center text-base shadow-inner">
+                    <div class="bg-brand-gold text-brand-ink font-black w-10 h-10 rounded-xl flex items-center justify-center text-base shadow-inner shrink-0">
                         <span id="cartBadgeCount">0</span>
                     </div>
                     <div class="text-left">
@@ -221,12 +231,12 @@
                         <p class="text-sm font-extrabold tracking-tight">Finalizar Pedido</p>
                     </div>
                 </div>
-                <div class="text-right flex items-center gap-2.5">
+                <div class="text-right flex items-center gap-2">
                     <div>
                         <span class="block text-[10px] uppercase tracking-wider text-brand-gold font-bold">Total c/ entrega</span>
-                        <span id="cartBarTotal" class="font-display font-black text-lg text-white">R$ 0,00</span>
+                        <span id="cartBarTotal" class="font-display font-black text-base sm:text-lg text-white">R$ 0,00</span>
                     </div>
-                    <div class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">
+                    <div class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                     </div>
                 </div>
@@ -234,48 +244,68 @@
         </div>
     </div>
 
-    <!-- MODAL 1: Detalhes do Pastel & Observação Individual -->
+    <!-- MODAL 1: Detalhes do Pastel, Acréscimos (R$ 2,00 cada) & Observação Individual -->
     <div id="itemModal" class="fixed inset-0 z-50 hidden">
         <div class="absolute inset-0 bg-black/65 backdrop-blur-xs transition-opacity" onclick="closeItemModal()"></div>
-        <div class="absolute bottom-0 left-0 right-0 max-w-lg mx-auto bg-white rounded-t-3xl shadow-2xl animate-slide-up overflow-hidden">
-            <div class="w-12 h-1.5 bg-stone-300 rounded-full mx-auto mt-3"></div>
+        <div class="absolute bottom-0 left-0 right-0 max-w-lg mx-auto bg-white rounded-t-3xl shadow-2xl animate-slide-up max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="w-12 h-1.5 bg-stone-300 rounded-full mx-auto mt-3 shrink-0"></div>
             
-            <div class="p-5">
+            <!-- Conteúdo Rolável do Modal -->
+            <div class="p-5 overflow-y-auto flex-1 space-y-4">
                 <div class="flex justify-between items-start gap-3">
-                    <div>
+                    <div class="min-w-0">
                         <span id="modalItemCategory" class="text-[11px] font-extrabold uppercase tracking-wider text-brand-red bg-red-50 border border-red-100 px-2.5 py-0.5 rounded-md">Categoria</span>
-                        <h3 id="modalItemName" class="font-display text-2xl font-black text-stone-900 mt-1.5 leading-tight">Nome do Pastel</h3>
+                        <h3 id="modalItemName" class="font-display text-xl sm:text-2xl font-black text-stone-900 mt-1.5 leading-tight">Nome do Pastel</h3>
                     </div>
-                    <div class="bg-brand-yellowLight border border-brand-yellow/50 px-3.5 py-2 rounded-2xl text-right shrink-0 shadow-2xs">
-                        <span class="block text-[10px] font-extrabold text-amber-800 uppercase">Unitário</span>
-                        <span id="modalItemUnitPrice" class="font-display font-black text-lg text-brand-red">R$ 0,00</span>
+                    <div class="bg-brand-yellowLight border border-brand-yellow/50 px-3 py-2 rounded-2xl text-right shrink-0 shadow-2xs">
+                        <span class="block text-[10px] font-extrabold text-amber-800 uppercase">Base</span>
+                        <span id="modalItemUnitPrice" class="font-display font-black text-base sm:text-lg text-brand-red">R$ 0,00</span>
                     </div>
                 </div>
 
-                <p id="modalItemDesc" class="text-stone-600 text-sm mt-2.5 leading-relaxed">Descrição dos ingredientes.</p>
+                <p id="modalItemDesc" class="text-stone-600 text-sm leading-relaxed">Descrição dos ingredientes.</p>
+
+                <!-- Bloco de Acréscimo de Ingredientes (Aparece apenas para Pastéis) -->
+                <div id="addonsSection" class="pt-3 border-t border-stone-200">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <div>
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-800">
+                                Deseja algum acréscimo?
+                            </h4>
+                            <p class="text-[11px] text-stone-500">Cada ingrediente extra custa <strong class="text-brand-red">R$ 2,00</strong> por pastel</p>
+                        </div>
+                        <span id="addonsSelectedBadge" class="hidden text-[11px] font-extrabold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full shrink-0">
+                            0 extras
+                        </span>
+                    </div>
+
+                    <div id="addonsGrid" class="grid grid-cols-2 gap-2">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
 
                 <!-- Campo de Observação do Item -->
-                <div class="mt-5">
+                <div class="pt-1">
                     <label for="itemObsInput" class="block text-xs font-extrabold uppercase tracking-wider text-stone-700 mb-1.5">
-                        Alguma observação neste pastel? <span class="text-stone-400 font-normal normal-case">(Opcional)</span>
+                        Alguma observação? <span class="text-stone-400 font-normal normal-case">(Opcional)</span>
                     </label>
                     <textarea id="itemObsInput" rows="2" placeholder="Ex: Tirar azeitona, cortar ao meio, bem recheado..." 
                         class="w-full bg-stone-50 border border-stone-300 rounded-2xl p-3 text-sm text-stone-800 focus:outline-none focus:border-brand-red focus:bg-white transition-all"></textarea>
                 </div>
+            </div>
 
-                <!-- Controle de Quantidade e Botão Adicionar -->
-                <div class="mt-6 flex items-center gap-3">
-                    <div class="flex items-center bg-stone-100 border border-stone-200 rounded-2xl p-1">
-                        <button type="button" onclick="changeModalQty(-1)" class="w-11 h-11 rounded-xl bg-white text-stone-800 font-black text-lg shadow-xs active:scale-95 flex items-center justify-center">−</button>
-                        <span id="modalItemQty" class="w-10 text-center font-black text-base text-stone-900">1</span>
-                        <button type="button" onclick="changeModalQty(1)" class="w-11 h-11 rounded-xl bg-white text-brand-red font-black text-lg shadow-xs active:scale-95 flex items-center justify-center">+</button>
-                    </div>
-
-                    <button type="button" onclick="confirmAddItem()" class="flex-1 bg-brand-red hover:bg-brand-redDark active:scale-[0.98] text-white font-extrabold py-4 px-4 rounded-2xl shadow-lg shadow-brand-red/25 flex items-center justify-between transition-all">
-                        <span>Adicionar</span>
-                        <span id="modalItemSubtotalBtn" class="bg-black/25 px-3 py-1 rounded-xl text-brand-gold font-display font-black">R$ 0,00</span>
-                    </button>
+            <!-- Controle de Quantidade e Botão Adicionar Fixos na Base -->
+            <div class="p-4 bg-white border-t border-stone-200 shrink-0 flex items-center gap-2.5">
+                <div class="flex items-center bg-stone-100 border border-stone-200 rounded-2xl p-1 shrink-0">
+                    <button type="button" onclick="changeModalQty(-1)" class="w-10 h-10 rounded-xl bg-white text-stone-800 font-black text-lg shadow-xs active:scale-95 flex items-center justify-center">−</button>
+                    <span id="modalItemQty" class="w-9 text-center font-black text-base text-stone-900">1</span>
+                    <button type="button" onclick="changeModalQty(1)" class="w-10 h-10 rounded-xl bg-white text-brand-red font-black text-lg shadow-xs active:scale-95 flex items-center justify-center">+</button>
                 </div>
+
+                <button type="button" onclick="confirmAddItem()" class="flex-1 bg-brand-red hover:bg-brand-redDark active:scale-[0.98] text-white font-extrabold py-3.5 px-3.5 rounded-2xl shadow-lg shadow-brand-red/25 flex items-center justify-between transition-all min-w-0">
+                    <span class="text-sm sm:text-base">Adicionar</span>
+                    <span id="modalItemSubtotalBtn" class="bg-black/25 px-2.5 py-1 rounded-xl text-brand-gold font-display font-black text-sm sm:text-base shrink-0">R$ 0,00</span>
+                </button>
             </div>
         </div>
     </div>
@@ -368,7 +398,7 @@
                         <span id="summarySubtotal" class="font-bold text-stone-900">R$ 0,00</span>
                     </div>
                     <div class="flex justify-between text-sm text-stone-600 items-center">
-                        <span>Taxa de Entrega <span id="freeDeliveryBadge" class="hidden ml-1 text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded uppercase">Grátis (+5 pastéis)</span></span>
+                        <span>Taxa de Entrega <span id="freeDeliveryBadge" class="hidden ml-1 text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded uppercase">Entrega grátis a partir de 5 pastéis</span></span>
                         <span id="summaryDeliveryFee" class="font-bold text-emerald-700">R$ 3,00</span>
                     </div>
                     <div class="pt-3 border-t border-dashed border-stone-300 flex justify-between items-center">
@@ -439,11 +469,11 @@
                         </p>
 
                         <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
-                            <div class="pl-1">
-                                <span class="block text-[10px] text-stone-400 font-bold uppercase">Chave PIX Zampi Pastelaria</span>
-                                <span id="pixKeyText" class="font-mono font-black text-base text-stone-900 tracking-wide">34865024840</span>
+                            <div class="pl-1 min-w-0">
+                                <span class="block text-[10px] text-stone-400 font-bold uppercase">Chave PIX • Guilherme de Vasconcelos</span>
+                                <span id="pixKeyText" class="font-mono font-black text-sm sm:text-base text-stone-900 tracking-wide">34865024840</span>
                             </div>
-                            <button type="button" onclick="copyPixKey()" class="bg-brand-gold hover:bg-amber-400 active:scale-95 text-brand-ink font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-xs transition-all flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="copyPixKey()" class="bg-brand-gold hover:bg-amber-400 active:scale-95 text-brand-ink font-extrabold text-xs px-3 py-2.5 rounded-xl shadow-xs transition-all flex items-center gap-1.5 shrink-0">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                                 Copiar PIX
                             </button>
@@ -466,7 +496,7 @@
             <!-- Botão Finalizar Pedido -->
             <div class="p-4 bg-white border-t border-stone-200 shrink-0">
                 <button type="button" onclick="finalizeOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold py-4 px-5 rounded-2xl shadow-xl shadow-emerald-600/25 flex items-center justify-center gap-2.5 text-base transition-all">
-                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
                     <span>Fazer Pedido no WhatsApp</span>
                 </button>
             </div>
@@ -475,17 +505,68 @@
 
     <script>
         // =========================================================================
-        // DADOS DO CARDÁPIO - ZAMPI PASTELARIA (SABORES ORGANIZADOS POR CATEGORIA)
+        // 1. CONFIGURAÇÕES GERAIS (EDITE AQUI FACILMENTE)
         // =========================================================================
         const WHATSAPP_NUMBER = "554384910448";
-        const PIX_KEY = "34065024840";
+        const PIX_KEY = "34865024840";
         const DELIVERY_FEE = 3.00;
         const FREE_DELIVERY_MIN_PASTEIS = 5;
+        const ADDON_UNIT_PRICE = 2.00; // Preço fixo de cada acréscimo (R$ 2,00)
 
-        const MENU_ITEMS = [
-            // CATEGORIA 1: CARNE
+        // =========================================================================
+        // 2. LISTA DE INGREDIENTES PARA ACRÉSCIMO (R$ 2,00 CADA)
+        //    Para adicionar ou remover um acréscimo, basta editar esta lista:
+        // =========================================================================
+        const ADDON_INGREDIENTS = [
+            "Carne",
+            "Frango",
+            "Queijo",
+            "Presunto",
+            "Bacon",
+            "Milho",
+            "Azeitona",
+            "Tomate",
+            "Requeijão",
+            "Cheddar",
+            "Ovo",
+            "Hambúrguer",
+            "Purê de Batata",
+            "Salsicha",
+            "Batata Palha",
+            "Cebola"
+        ];
+
+        // =========================================================================
+        // 3. ORDEM DAS CATEGORIAS NO CARDÁPIO
+        //    Para criar uma nova categoria, basta adicionar o nome aqui e usar
+        //    o mesmo nome no campo `category` dos itens abaixo.
+        // =========================================================================
+        const CATEGORIES = [
+            "Todos",
+            "Carne",
+            "Frango",
+            "Queijos & Tradicionais",
+            "Gourmet & Lanches",
+            "PASTÉIS ESPECIAIS",
+            "Doces",
+            "Bebidas",
+            "Monte Seu Pastel"
+        ];
+
+        // =========================================================================
+        // 4. ITENS DO CARDÁPIO (EDITE OU ADICIONE NOVOS PASTÉIS AQUI)
+        //    Modelo para copiar e colar um novo pastel:
+        //    {
+        //        number: "37",
+        //        category: "PASTÉIS ESPECIAIS",
+        //        name: "Nome do Pastel",
+        //        description: "Ingredientes do pastel.",
+        //        price: 17.00
+        //    },
+        // =========================================================================
+        const RAW_MENU_ITEMS = [
+            // --- CATEGORIA: CARNE ---
             {
-                id: 1,
                 number: "01",
                 category: "Carne",
                 name: "Carne",
@@ -493,7 +574,6 @@
                 price: 16.00
             },
             {
-                id: 2,
                 number: "02",
                 category: "Carne",
                 name: "Carne com Azeitona",
@@ -501,7 +581,6 @@
                 price: 16.50
             },
             {
-                id: 3,
                 number: "03",
                 category: "Carne",
                 name: "Carne com Queijo",
@@ -509,7 +588,6 @@
                 price: 17.00
             },
             {
-                id: 4,
                 number: "04",
                 category: "Carne",
                 name: "Carne com Ovo",
@@ -517,7 +595,6 @@
                 price: 16.50
             },
             {
-                id: 5,
                 number: "05",
                 category: "Carne",
                 name: "Carne com Queijo e Ovo",
@@ -525,9 +602,8 @@
                 price: 18.00
             },
 
-            // CATEGORIA 2: FRANGO
+            // --- CATEGORIA: FRANGO ---
             {
-                id: 6,
                 number: "06",
                 category: "Frango",
                 name: "Frango com Requeijão",
@@ -535,7 +611,6 @@
                 price: 16.00
             },
             {
-                id: 7,
                 number: "07",
                 category: "Frango",
                 name: "Frango com Queijo",
@@ -543,7 +618,6 @@
                 price: 17.00
             },
             {
-                id: 8,
                 number: "08",
                 category: "Frango",
                 name: "Da Casa",
@@ -551,15 +625,6 @@
                 price: 18.00
             },
             {
-                id: 9,
-                number: "09",
-                category: "Frango",
-                name: "Brasileiro",
-                description: "Frango desfiado, milho, bacon crocante e requeijão.",
-                price: 18.50
-            },
-            {
-                id: 10,
                 number: "10",
                 category: "Frango",
                 name: "Frango com Cheddar",
@@ -567,7 +632,6 @@
                 price: 17.00
             },
             {
-                id: 16,
                 number: "16",
                 category: "Frango",
                 name: "Frango, Azeitona, Bacon e Queijo",
@@ -575,9 +639,8 @@
                 price: 18.00
             },
 
-            // CATEGORIA 3: QUEIJOS & TRADICIONAIS
+            // --- CATEGORIA: QUEIJOS & TRADICIONAIS ---
             {
-                id: 11,
                 number: "11",
                 category: "Queijos & Tradicionais",
                 name: "Tradicional",
@@ -585,7 +648,6 @@
                 price: 16.00
             },
             {
-                id: 12,
                 number: "12",
                 category: "Queijos & Tradicionais",
                 name: "Pizza",
@@ -593,7 +655,6 @@
                 price: 16.00
             },
             {
-                id: 13,
                 number: "13",
                 category: "Queijos & Tradicionais",
                 name: "Queijo",
@@ -601,7 +662,6 @@
                 price: 16.00
             },
             {
-                id: 14,
                 number: "14",
                 category: "Queijos & Tradicionais",
                 name: "Dois Queijos",
@@ -609,7 +669,6 @@
                 price: 16.00
             },
             {
-                id: 15,
                 number: "15",
                 category: "Queijos & Tradicionais",
                 name: "Três Queijos",
@@ -617,7 +676,6 @@
                 price: 17.00
             },
             {
-                id: 23,
                 number: "23",
                 category: "Queijos & Tradicionais",
                 name: "Queijo com Bacon",
@@ -625,7 +683,6 @@
                 price: 16.00
             },
             {
-                id: 24,
                 number: "24",
                 category: "Queijos & Tradicionais",
                 name: "Queijo com Milho",
@@ -633,7 +690,6 @@
                 price: 15.50
             },
             {
-                id: 25,
                 number: "25",
                 category: "Queijos & Tradicionais",
                 name: "Corn Bacon",
@@ -641,9 +697,8 @@
                 price: 16.50
             },
 
-            // CATEGORIA 4: GOURMET & LANCHES
+            // --- CATEGORIA: GOURMET & LANCHES ---
             {
-                id: 17,
                 number: "17",
                 category: "Gourmet & Lanches",
                 name: "Pastel X-Burguer",
@@ -651,7 +706,6 @@
                 price: 16.00
             },
             {
-                id: 18,
                 number: "18",
                 category: "Gourmet & Lanches",
                 name: "Pastel Burguer Cheddar",
@@ -659,7 +713,6 @@
                 price: 15.50
             },
             {
-                id: 19,
                 number: "19",
                 category: "Gourmet & Lanches",
                 name: "Pastel X-Egg",
@@ -667,7 +720,6 @@
                 price: 16.00
             },
             {
-                id: 20,
                 number: "20",
                 category: "Gourmet & Lanches",
                 name: "Pastel Dog",
@@ -675,23 +727,6 @@
                 price: 15.00
             },
             {
-                id: 21,
-                number: "21",
-                category: "Gourmet & Lanches",
-                name: "Americano",
-                description: "Carne moída selecionada, frango desfiado, bacon crocante e cheddar.",
-                price: 16.00
-            },
-            {
-                id: 22,
-                number: "22",
-                category: "Gourmet & Lanches",
-                name: "Super Pastel",
-                description: "Carne moída, frango desfiado, queijo, bacon e cheddar.",
-                price: 16.50
-            },
-            {
-                id: 27,
                 number: "27",
                 category: "Gourmet & Lanches",
                 name: "Pastel X-Tudo",
@@ -699,9 +734,80 @@
                 price: 18.00
             },
 
-            // CATEGORIA 5: DOCES
+            // --- CATEGORIA: PASTÉIS ESPECIAIS ---
             {
-                id: 28,
+                number: "09",
+                category: "PASTÉIS ESPECIAIS",
+                name: "Brasileiro",
+                description: "Frango desfiado, milho, bacon crocante e requeijão.",
+                price: 18.50
+            },
+            {
+                number: "21",
+                category: "PASTÉIS ESPECIAIS",
+                name: "Americano",
+                description: "Carne moída selecionada, frango desfiado, bacon crocante e cheddar.",
+                price: 16.00
+            },
+            {
+                number: "22",
+                category: "PASTÉIS ESPECIAIS",
+                name: "Super Pastel",
+                description: "Carne moída, frango desfiado, queijo, bacon e cheddar.",
+                price: 16.50
+            },
+            {
+                number: "30",
+                category: "PASTÉIS ESPECIAIS",
+                name: "Pastel Portuguesa",
+                description: "Presunto, milho, cebola, ovo, bacon e queijo.",
+                price: 17.00
+            },
+            {
+                number: "31",
+                category: "PASTÉIS ESPECIAIS",
+                name: "Pastel Especial",
+                description: "Frango, milho, batata palha e requeijão.",
+                price: 16.00
+            },
+            {
+                number: "32",
+                category: "PASTÉIS ESPECIAIS",
+                name: "Pastel Fitness",
+                description: "Frango, milho, tomate e azeitona.",
+                price: 16.00
+            },
+            {
+                number: "33",
+                category: "PASTÉIS ESPECIAIS",
+                name: "Pastel do Cheff",
+                description: "Presunto, bacon e cheddar.",
+                price: 15.50
+            },
+            {
+                number: "34",
+                category: "PASTÉIS ESPECIAIS",
+                name: "Pastel Tudão",
+                description: "Presunto, bacon, ovo e queijo mussarela.",
+                price: 16.50
+            },
+            {
+                number: "35",
+                category: "PASTÉIS ESPECIAIS",
+                name: "Pastel Paulista",
+                description: "Carne, milho e requeijão.",
+                price: 17.00
+            },
+            {
+                number: "36",
+                category: "PASTÉIS ESPECIAIS",
+                name: "Pastel Supreme",
+                description: "Carne, bacon, cebola e cheddar.",
+                price: 17.00
+            },
+
+            // --- CATEGORIA: DOCES ---
+            {
                 number: "28",
                 category: "Doces",
                 name: "Pastel de Nutella",
@@ -709,9 +815,8 @@
                 price: 19.50
             },
 
-            // CATEGORIA 6: BEBIDAS
+            // --- CATEGORIA: BEBIDAS (use isDrink: true para não contar na promoção de pastéis) ---
             {
-                id: 29,
                 number: "29",
                 category: "Bebidas",
                 name: "Coca Lata 350ml",
@@ -720,9 +825,8 @@
                 isDrink: true
             },
 
-            // ÚNICO ESPECIAL SEPARADO SOZINHO: MONTE SEU PASTEL (#26)
+            // --- ÚNICO ESPECIAL SEPARADO SOZINHO: MONTE SEU PASTEL (#26) ---
             {
-                id: 26,
                 number: "26",
                 category: "Monte Seu Pastel",
                 name: "Monte Seu Pastel",
@@ -732,16 +836,11 @@
             }
         ];
 
-        const CATEGORIES = [
-            "Todos",
-            "Carne",
-            "Frango",
-            "Queijos & Tradicionais",
-            "Gourmet & Lanches",
-            "Doces",
-            "Bebidas",
-            "Monte Seu Pastel"
-        ];
+        // Gera IDs únicos automaticamente para você nunca precisar se preocupar com IDs repetidos
+        const MENU_ITEMS = RAW_MENU_ITEMS.map((item, idx) => ({
+            ...item,
+            id: idx + 1
+        }));
 
         const CUSTOM_INGREDIENTS = [
             "Carne Moída",
@@ -770,6 +869,7 @@
         let searchQuery = "";
         let currentModalItem = null;
         let currentModalQty = 1;
+        let currentModalAddons = [];
         let selectedIngredients = [];
         let selectedPaymentMethod = "PIX";
 
@@ -781,9 +881,11 @@
         // INICIALIZAÇÃO
         // =========================================================================
         window.onload = function () {
+            updateTotalPasteisCounter();
             initHero3D();
             renderCategoryTabs();
             renderMenu();
+            renderAddonButtons();
             renderCustomIngredients();
 
             const searchInput = document.getElementById("searchInput");
@@ -795,6 +897,15 @@
                 renderMenu();
             });
         };
+
+        // Atualiza automaticamente o contador de pastéis no topo sempre que você adicionar novos
+        function updateTotalPasteisCounter() {
+            const totalPasteis = MENU_ITEMS.filter(item => !item.isDrink).length;
+            const counterEl = document.getElementById("totalPasteisCounter");
+            if (counterEl) {
+                counterEl.textContent = totalPasteis;
+            }
+        }
 
         function clearSearch() {
             const searchInput = document.getElementById("searchInput");
@@ -825,7 +936,7 @@
                 }
 
                 return `
-                    <button onclick="selectCategory('${cat}')" 
+                    <button onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" 
                         class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${btnClasses}">
                         ${cat}
                     </button>
@@ -847,7 +958,8 @@
                 const matchesSearch = !searchQuery || 
                     item.name.toLowerCase().includes(searchQuery) || 
                     item.description.toLowerCase().includes(searchQuery) ||
-                    item.number.includes(searchQuery);
+                    item.number.includes(searchQuery) ||
+                    item.category.toLowerCase().includes(searchQuery);
                 return matchesCategory && matchesSearch;
             });
 
@@ -925,15 +1037,15 @@
                     return;
                 }
 
-                // Demais categorias padrão (sem tag de "especial")
+                // Demais categorias padrão
                 html += `
                     <section class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-1.5 h-6 bg-brand-red rounded-full"></span>
-                                <h2 class="font-display text-xl font-black text-stone-900 tracking-tight">${cat}</h2>
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-1.5 h-6 bg-brand-red rounded-full shrink-0"></span>
+                                <h2 class="font-display text-lg sm:text-xl font-black text-stone-900 tracking-tight truncate">${cat}</h2>
                             </div>
-                            <span class="text-xs font-bold text-stone-500 bg-stone-200/70 px-2.5 py-0.5 rounded-lg">${itemsInCat.length} opções</span>
+                            <span class="text-xs font-bold text-stone-500 bg-stone-200/70 px-2.5 py-0.5 rounded-lg shrink-0">${itemsInCat.length} opções</span>
                         </div>
 
                         <div class="space-y-3">
@@ -956,7 +1068,7 @@
         function createItemCardHTML(item) {
             return `
                 <div onclick="openItemModal(${item.id})" 
-                    class="card-3d rounded-2xl p-4 border border-stone-200/90 hover:border-brand-red/40 cursor-pointer flex items-center justify-between gap-3.5">
+                    class="card-3d rounded-2xl p-4 border border-stone-200/90 hover:border-brand-red/40 cursor-pointer flex items-center justify-between gap-3">
                     
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center gap-2 mb-1">
@@ -988,14 +1100,68 @@
         }
 
         // =========================================================================
-        // MODAL DE ITEM PADRÃO
+        // MODAL DE ITEM PADRÃO & ACRÉSCIMOS (R$ 2,00 CADA)
         // =========================================================================
+        function renderAddonButtons() {
+            const grid = document.getElementById("addonsGrid");
+            if (!grid) return;
+
+            grid.innerHTML = ADDON_INGREDIENTS.map(addon => `
+                <button type="button" onclick="toggleItemAddon('${addon.replace(/'/g, "\\'")}')" data-addon="${addon}"
+                    class="addon-btn text-left p-2.5 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 text-xs font-bold flex items-center justify-between gap-1.5 transition-all">
+                    <span class="truncate">${addon}</span>
+                    <span class="addon-tag text-[10px] font-extrabold text-stone-500 shrink-0">+R$ 2</span>
+                </button>
+            `).join("");
+        }
+
+        function toggleItemAddon(addonName) {
+            const idx = currentModalAddons.indexOf(addonName);
+            if (idx > -1) {
+                currentModalAddons.splice(idx, 1);
+            } else {
+                currentModalAddons.push(addonName);
+            }
+            updateAddonsUI();
+            updateModalItemTotals();
+        }
+
+        function updateAddonsUI() {
+            const count = currentModalAddons.length;
+            const badge = document.getElementById("addonsSelectedBadge");
+            if (badge) {
+                if (count > 0) {
+                    badge.classList.remove("hidden");
+                    badge.textContent = `${count} extra${count > 1 ? 's' : ''} (+${formatBRL(count * ADDON_UNIT_PRICE)})`;
+                } else {
+                    badge.classList.add("hidden");
+                }
+            }
+
+            document.querySelectorAll(".addon-btn").forEach(btn => {
+                const name = btn.getAttribute("data-addon");
+                const isSelected = currentModalAddons.includes(name);
+                const tag = btn.querySelector(".addon-tag");
+
+                if (isSelected) {
+                    btn.className = "addon-btn text-left p-2.5 rounded-xl border-2 border-brand-red bg-red-50/85 text-brand-red text-xs font-extrabold flex items-center justify-between gap-1.5 transition-all";
+                    tag.className = "addon-tag text-[10px] font-black bg-brand-red text-white px-1.5 py-0.5 rounded shrink-0";
+                    tag.textContent = "✓ +R$ 2";
+                } else {
+                    btn.className = "addon-btn text-left p-2.5 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 text-xs font-bold flex items-center justify-between gap-1.5 transition-all";
+                    tag.className = "addon-tag text-[10px] font-extrabold text-stone-500 shrink-0";
+                    tag.textContent = "+R$ 2";
+                }
+            });
+        }
+
         function openItemModal(itemId) {
             const item = MENU_ITEMS.find(i => i.id === itemId);
             if (!item) return;
 
             currentModalItem = item;
             currentModalQty = 1;
+            currentModalAddons = [];
 
             document.getElementById("modalItemCategory").textContent = item.category;
             document.getElementById("modalItemName").textContent = `#${item.number} • ${item.name}`;
@@ -1005,14 +1171,24 @@
             document.getElementById("itemObsInput").placeholder = item.isDrink
                 ? "Ex: Com gelo e limão, bem gelada..."
                 : "Ex: Tirar azeitona, cortar ao meio, bem recheado...";
-            updateModalItemTotals();
 
+            // Mostra acréscimos apenas para pastéis (oculta para bebidas)
+            const addonsSection = document.getElementById("addonsSection");
+            if (item.isDrink) {
+                addonsSection.classList.add("hidden");
+            } else {
+                addonsSection.classList.remove("hidden");
+                updateAddonsUI();
+            }
+
+            updateModalItemTotals();
             document.getElementById("itemModal").classList.remove("hidden");
         }
 
         function closeItemModal() {
             document.getElementById("itemModal").classList.add("hidden");
             currentModalItem = null;
+            currentModalAddons = [];
         }
 
         function changeModalQty(delta) {
@@ -1020,25 +1196,43 @@
             updateModalItemTotals();
         }
 
+        function getUnitPriceWithAddons() {
+            if (!currentModalItem) return 0;
+            const addonsTotalPerUnit = currentModalAddons.length * ADDON_UNIT_PRICE;
+            return currentModalItem.price + addonsTotalPerUnit;
+        }
+
         function updateModalItemTotals() {
             if (!currentModalItem) return;
             document.getElementById("modalItemQty").textContent = currentModalQty;
-            const totalItem = currentModalItem.price * currentModalQty;
+            const unitFinal = getUnitPriceWithAddons();
+            const totalItem = unitFinal * currentModalQty;
             document.getElementById("modalItemSubtotalBtn").textContent = formatBRL(totalItem);
         }
 
         function confirmAddItem() {
             if (!currentModalItem) return;
 
-            const obs = document.getElementById("itemObsInput").value.trim();
+            const userObs = document.getElementById("itemObsInput").value.trim();
+            const unitFinalPrice = getUnitPriceWithAddons();
+
+            // Monta descrição clara dos acréscimos + observação
+            let obsParts = [];
+            if (currentModalAddons.length > 0) {
+                obsParts.push(`Acréscimos (+${formatBRL(ADDON_UNIT_PRICE)} cada): ${currentModalAddons.join(", ")}`);
+            }
+            if (userObs) {
+                obsParts.push(`Obs: ${userObs}`);
+            }
+            const combinedObs = obsParts.join(" | ");
 
             cart.push({
                 uid: Date.now() + Math.random(),
                 number: currentModalItem.number,
                 name: currentModalItem.name,
                 qty: currentModalQty,
-                obs: obs,
-                unitPrice: currentModalItem.price,
+                obs: combinedObs,
+                unitPrice: unitFinalPrice,
                 isDrink: !!currentModalItem.isDrink
             });
 
@@ -1228,7 +1422,7 @@
                                 <span class="text-[10px] font-extrabold bg-stone-100 text-stone-600 px-1.5 py-0.5 rounded">#${item.number}</span>
                                 <h5 class="font-bold text-sm text-stone-900 truncate">${item.name}</h5>
                             </div>
-                            ${item.obs ? `<p class="text-xs text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg px-2 py-1 mt-1.5 leading-snug">${item.obs}</p>` : ''}
+                            ${item.obs ? `<p class="text-xs text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg px-2 py-1 mt-1.5 leading-snug break-words">${item.obs}</p>` : ''}
                             <div class="flex items-center gap-2 mt-1.5">
                                 <span class="text-xs font-extrabold text-brand-red">${formatBRL(itemTotal)}</span>
                                 <span class="text-[11px] text-stone-400">(${formatBRL(item.unitPrice)} un.)</span>
@@ -1340,7 +1534,7 @@
                 comanda += `*${item.qty}x [#${item.number}] ${item.name}*\n`;
                 comanda += `   Unit.: ${formatBRL(item.unitPrice)} | Sub.: *${formatBRL(itemTotal)}*\n`;
                 if (item.obs) {
-                    comanda += `   _Obs: ${item.obs}_\n`;
+                    comanda += `   _${item.obs}_\n`;
                 }
                 if (i < cart.length - 1) comanda += "\n";
             });
@@ -1348,7 +1542,7 @@
             comanda += "--------------------------------\n";
             comanda += `Qtd. Total: *${totalQty} item(ns)* (${totalPasteisQty} pastel(is))\n`;
             comanda += `Subtotal: *${formatBRL(subtotal)}*\n`;
-            comanda += `Taxa de Entrega: *${isFreeDelivery ? "GRÁTIS (Acima de 5 pastéis)" : formatBRL(currentDeliveryFee)}*\n`;
+            comanda += `Taxa de Entrega: *${isFreeDelivery ? "GRÁTIS (Entrega grátis a partir de 5 pastéis)" : formatBRL(currentDeliveryFee)}*\n`;
             comanda += `*VALOR TOTAL: ${formatBRL(grandTotal)}*\n`;
             comanda += "--------------------------------\n";
             comanda += "*DADOS PARA ENTREGA:*\n";
@@ -1364,7 +1558,7 @@
             comanda += "*FORMA DE PAGAMENTO:*\n";
             if (selectedPaymentMethod === "PIX") {
                 comanda += `Método: *PIX*\n`;
-                comanda += `Chave CPF: *${PIX_KEY}*\n`;
+                comanda += `Chave CPF: *${PIX_KEY}* (Guilherme de Vasconcelos)\n`;
             } else {
                 comanda += `Método: *Dinheiro*\n`;
                 comanda += `Troco para: *${cashChange}*\n`;
@@ -1386,6 +1580,7 @@
             selectedIngredients = [];
             currentModalItem = null;
             currentModalQty = 1;
+            currentModalAddons = [];
 
             document.getElementById("customerName").value = "";
             document.getElementById("customerAddress").value = "";
@@ -1420,7 +1615,6 @@
             bumpCanvas.height = size;
             const bctx = bumpCanvas.getContext("2d");
 
-            // Base dourada de massa frita
             const grad = ctx.createLinearGradient(0, 0, size, size);
             grad.addColorStop(0, "#E5A132");
             grad.addColorStop(0.5, "#D98E24");
@@ -1431,7 +1625,6 @@
             bctx.fillStyle = "#808080";
             bctx.fillRect(0, 0, size, size);
 
-            // Granulação fina da farinha e fritura
             for (let i = 0; i < 4500; i++) {
                 const x = Math.random() * size;
                 const y = Math.random() * size;
@@ -1442,7 +1635,6 @@
                 ctx.fill();
             }
 
-            // Bolhas orgânicas características de pastel feito na hora
             for (let i = 0; i < 160; i++) {
                 const x = Math.random() * size;
                 const y = Math.random() * size;
@@ -1450,7 +1642,6 @@
                 const ry = rx * (0.65 + Math.random() * 0.55);
                 const angle = Math.random() * Math.PI;
 
-                // Cor da bolha (centro levemente mais claro e borda tostada)
                 const bGrad = ctx.createRadialGradient(x - rx * 0.2, y - ry * 0.2, 1, x, y, rx);
                 bGrad.addColorStop(0, "rgba(253, 214, 132, 0.55)");
                 bGrad.addColorStop(0.7, "rgba(218, 142, 34, 0.35)");
@@ -1465,7 +1656,6 @@
                 ctx.fill();
                 ctx.restore();
 
-                // Relevo correspondente no bumpMap
                 const hGrad = bctx.createRadialGradient(x, y, 1, x, y, rx);
                 hGrad.addColorStop(0, "rgba(255, 255, 255, 0.85)");
                 hGrad.addColorStop(0.75, "rgba(190, 190, 190, 0.4)");
@@ -1499,7 +1689,7 @@
             const scene = new THREE.Scene();
 
             const width = container.clientWidth || 360;
-            const height = container.clientHeight || 230;
+            const height = container.clientHeight || 225;
             const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
             camera.position.set(0, 1.15, 5.4);
             camera.lookAt(0, -0.05, 0);
@@ -1511,7 +1701,6 @@
             renderer.toneMappingExposure = 1.12;
             container.appendChild(renderer.domElement);
 
-            // Iluminação realista de estúdio gastronômico
             const ambientLight = new THREE.AmbientLight(0xfff5e4, 0.85);
             scene.add(ambientLight);
 
@@ -1529,10 +1718,8 @@
 
             const { colorTex, bumpTex } = createFriedDoughTextures();
 
-            // Grupo principal do pastel artesanal
             const pastelGroup = new THREE.Group();
 
-            // Corpo do pastel com aba achatada nas extremidades e centro estufado de recheio
             const bodyGeom = new THREE.BoxGeometry(2.95, 1.58, 0.68, 44, 28, 16);
             const pos = bodyGeom.attributes.position;
 
@@ -1541,23 +1728,18 @@
                 const y = pos.getY(i);
                 const z = pos.getZ(i);
 
-                const nx = x / 1.475; // -1 a 1
-                const ny = y / 0.79;  // -1 a 1
+                const nx = x / 1.475;
+                const ny = y / 0.79;
 
-                // Máscara suave do recheio interno (zera nas bordas seladas)
                 const coreX = Math.max(0, 1 - Math.pow(Math.abs(nx), 2.3));
                 const coreY = Math.max(0, 1 - Math.pow(Math.abs(ny), 2.3));
                 const puff = coreX * coreY;
 
-                // Ondulações naturais e bolhas macro na massa
                 const organicWave =
                     Math.sin(x * 4.5 + y * 3.2) * 0.024 * puff +
                     Math.cos(x * 8.0 - y * 6.5) * 0.014 * puff;
 
-                // Espessura fina nas bordas (0.045) e estufada no centro
                 const newZ = z * (0.11 + 1.05 * puff) + Math.sign(z || 1) * organicWave;
-
-                // Leve curvatura orgânica na silhueta
                 const curveY = y - Math.pow(nx, 2) * 0.04;
 
                 pos.setXYZ(i, x, curveY, newZ);
@@ -1576,7 +1758,6 @@
             const pastelBody = new THREE.Mesh(bodyGeom, doughMat);
             pastelGroup.add(pastelBody);
 
-            // Borda frisada artesanal (marcas de carretilha/garfo em toda a volta)
             const edgeMat = new THREE.MeshStandardMaterial({
                 map: colorTex,
                 bumpMap: bumpTex,
@@ -1588,7 +1769,6 @@
 
             const crimpRidgeGeom = new THREE.BoxGeometry(0.034, 0.14, 0.085);
 
-            // Frisos superiores e inferiores
             for (let x = -1.42; x <= 1.42; x += 0.068) {
                 const topCrimp = new THREE.Mesh(crimpRidgeGeom, edgeMat);
                 topCrimp.position.set(x, 0.74 - Math.pow(x / 1.475, 2) * 0.04, 0);
@@ -1599,7 +1779,6 @@
                 pastelGroup.add(botCrimp);
             }
 
-            // Frisos laterais esquerdo e direito
             const sideCrimpGeom = new THREE.BoxGeometry(0.14, 0.034, 0.085);
             for (let y = -0.68; y <= 0.68; y += 0.068) {
                 const leftCrimp = new THREE.Mesh(sideCrimpGeom, edgeMat);
@@ -1611,7 +1790,6 @@
                 pastelGroup.add(rightCrimp);
             }
 
-            // Sombra suave projetada abaixo do pastel
             const shadowCanvas = document.createElement("canvas");
             shadowCanvas.width = 256;
             shadowCanvas.height = 128;
@@ -1636,7 +1814,6 @@
             pastelGroup.rotation.z = 0.05;
             scene.add(pastelGroup);
 
-            // Controle interativo por toque e mouse
             let isDragging = false;
             let prevX = 0;
             let prevY = 0;
@@ -1692,7 +1869,6 @@
                 renderer.setSize(w, h);
             });
 
-            // Loop de animação suave
             const clock = new THREE.Clock();
             function animate() {
                 requestAnimationFrame(animate);
@@ -1703,7 +1879,6 @@
                     velX = velX * 0.96 + 0.0055 * 0.04;
                 }
 
-                // Flutuação leve e respiração da sombra
                 const floatY = Math.sin(t * 2.1) * 0.055;
                 pastelGroup.position.y = floatY;
                 const shadowScale = 1 - floatY * 0.6;
