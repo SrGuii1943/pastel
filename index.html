@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Zampi Pastelaria | A Melhor do Paraná</title>
+    <title>Zampi Pastelaria | Jataizinho-PR</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,7 +166,7 @@
 
                 <div class="text-right shrink-0">
                     <span class="inline-flex items-center bg-brand-gold text-brand-ink text-[10px] sm:text-[11px] font-black px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl shadow-lg uppercase tracking-wider">
-                        Feito e frito na Hora
+                        Feito na Hora
                     </span>
                     <p class="text-[10px] sm:text-[11px] text-white/90 mt-1.5 font-semibold leading-tight">
                         Entrega: R$ 3,00<br class="sm:hidden"> <span class="text-brand-gold">(Entrega grátis a partir de 5 pastéis)</span>
@@ -270,9 +270,9 @@
                     <div class="flex items-center justify-between gap-2 mb-2.5">
                         <div>
                             <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-800">
-                                Deseja algum acréscimo?
+                                Deseja algum acréscimo neste pastel?
                             </h4>
-                            <p class="text-[11px] text-stone-500">Cada ingrediente extra custa <strong class="text-brand-red">R$ 2,00</strong> por pastel</p>
+                            <p class="text-[11px] text-stone-500">Ingrediente extra por apenas <strong class="text-brand-red">R$ 2,00</strong> cada</p>
                         </div>
                         <span id="addonsSelectedBadge" class="hidden text-[11px] font-extrabold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full shrink-0">
                             0 extras
@@ -584,7 +584,7 @@
                 number: "03",
                 category: "Carne",
                 name: "Carne com Queijo",
-                description: "Carne moída selecionada coberta com queijo mussarela.",
+                description: "Carne moída selecionada coberta com queijo.",
                 price: 17.00
             },
             {
@@ -598,8 +598,29 @@
                 number: "05",
                 category: "Carne",
                 name: "Carne com Queijo e Ovo",
-                description: "Carne moída selecionada, queijo mussarela e ovo picado.",
+                description: "Carne moída selecionada, queijo e ovo picado.",
                 price: 18.00
+            },
+            {
+                number: "37",
+                category: "Carne",
+                name: "Carne com Cheddar",
+                description: "Carne moída selecionada e cheddar.",
+                price: 16.00
+            },
+            {
+                number: "41",
+                category: "Carne",
+                name: "Carne com Purê de Batata",
+                description: "Carne moída selecionada e purê caseiro.",
+                price: 16.00
+            },
+            {
+                number: "42",
+                category: "Carne",
+                name: "Carne com Purê de Batata e Queijo",
+                description: "Carne moída selecionada, purê de batata caseiro e queijo.",
+                price: 17.00
             },
 
             // --- CATEGORIA: FRANGO ---
@@ -614,7 +635,7 @@
                 number: "07",
                 category: "Frango",
                 name: "Frango com Queijo",
-                description: "Frango desfiado com queijo mussarela.",
+                description: "Frango desfiado com queijo.",
                 price: 17.00
             },
             {
@@ -635,8 +656,15 @@
                 number: "16",
                 category: "Frango",
                 name: "Frango, Azeitona, Bacon e Queijo",
-                description: "Frango desfiado, azeitona verde, bacon crocante e queijo mussarela.",
+                description: "Frango desfiado, azeitona verde, bacon crocante e queijo.",
                 price: 18.00
+            },
+            {
+                number: "38",
+                category: "Frango",
+                name: "Frango, azeitona, ovo e requeijão",
+                description: "Frango desfiado, azeitona, ovo e requeijão.",
+                price: 17.00
             },
 
             // --- CATEGORIA: QUEIJOS & TRADICIONAIS ---
@@ -644,57 +672,64 @@
                 number: "11",
                 category: "Queijos & Tradicionais",
                 name: "Tradicional",
-                description: "O clássico: Presunto e Queijo Mussarela.",
+                description: "O clássico: Presunto e Queijo.",
                 price: 16.00
             },
             {
                 number: "12",
                 category: "Queijos & Tradicionais",
                 name: "Pizza",
-                description: "Presunto, orégano, tomate fresco e queijo mussarela.",
+                description: "Presunto, orégano, tomate fresco e queijo.",
                 price: 16.00
             },
             {
                 number: "13",
                 category: "Queijos & Tradicionais",
                 name: "Queijo",
-                description: "Recheio generoso de queijo mussarela.",
+                description: "Recheio generoso de queijo.",
                 price: 16.00
             },
             {
                 number: "14",
                 category: "Queijos & Tradicionais",
                 name: "Dois Queijos",
-                description: "Combinação cremosa de queijo mussarela com requeijão.",
+                description: "Combinação cremosa de queijo com requeijão.",
                 price: 16.00
             },
             {
                 number: "15",
                 category: "Queijos & Tradicionais",
                 name: "Três Queijos",
-                description: "Queijo mussarela, requeijão e cheddar.",
+                description: "Queijo, requeijão e cheddar.",
                 price: 17.00
             },
             {
                 number: "23",
                 category: "Queijos & Tradicionais",
                 name: "Queijo com Bacon",
-                description: "Queijo mussarela com pedaços de bacon crocante.",
+                description: "Queijo com pedaços de bacon crocante.",
                 price: 16.00
             },
             {
                 number: "24",
                 category: "Queijos & Tradicionais",
                 name: "Queijo com Milho",
-                description: "Queijo mussarela com milho.",
+                description: "Queijo com milho.",
                 price: 15.50
             },
             {
                 number: "25",
                 category: "Queijos & Tradicionais",
                 name: "Corn Bacon",
-                description: "Queijo mussarela, milho e bacon crocante.",
+                description: "Queijo, milho e bacon crocante.",
                 price: 16.50
+            },
+            {
+                number: "39",
+                category: "Queijos & Tradicionais",
+                name: "Queijo com milho",
+                description: "Queijo com milho.",
+                price: 16.00
             },
 
             // --- CATEGORIA: GOURMET & LANCHES ---
@@ -702,7 +737,7 @@
                 number: "17",
                 category: "Gourmet & Lanches",
                 name: "Pastel X-Burguer",
-                description: "2 hambúrgueres , presunto, bacon crocante e queijo mussarela.",
+                description: "2 hambúrgueres , presunto, bacon crocante e queijo.",
                 price: 16.00
             },
             {
@@ -716,14 +751,14 @@
                 number: "19",
                 category: "Gourmet & Lanches",
                 name: "Pastel X-Egg",
-                description: "2 hambúrgueres , queijo mussarela, bacon e ovo.",
+                description: "2 hambúrgueres , queijo, bacon e ovo.",
                 price: 16.00
             },
             {
                 number: "20",
                 category: "Gourmet & Lanches",
                 name: "Pastel Dog",
-                description: "Purê de batata cremoso, 2 salsichas, batata palha e queijo mussarela.",
+                description: "Purê de batata cremoso, 2 salsichas, batata palha e queijo.",
                 price: 15.00
             },
             {
@@ -732,6 +767,13 @@
                 name: "Pastel X-Tudo",
                 description: "2 hambúrgueres, presunto, bacon crocante, ovo e queijo.",
                 price: 18.00
+            },
+            {
+                number: "40",
+                category: "Gourmet & Lanches",
+                name: "Pastel X-Bacon",
+                description: "2 Hambúrgueres, queijo, tomate e bacon.",
+                price: 16.50
             },
 
             // --- CATEGORIA: PASTÉIS ESPECIAIS ---
@@ -788,7 +830,7 @@
                 number: "34",
                 category: "PASTÉIS ESPECIAIS",
                 name: "Pastel Tudão",
-                description: "Presunto, bacon, ovo e queijo mussarela.",
+                description: "Presunto, bacon, ovo e queijo.",
                 price: 16.50
             },
             {
