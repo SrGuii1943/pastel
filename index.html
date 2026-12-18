@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -615,6 +616,7 @@
             "Promoção do Dia",
             "Carne",
             "Frango",
+            "Calabresa",
             "Queijos & Tradicionais",
             "Gourmet & Lanches",
             "Pastéis Especiais",
@@ -692,6 +694,67 @@
                 description: "Carne moída selecionada, purê de batata caseiro e queijo.",
                 price: 17.00
             },
+{
+                number: "51",
+                category: "Carne",
+                name: "Carne com Calabresa",
+                description: "Carne moída selecionada e calabresa.",
+                price: 17.00
+            },
+
+
+            // --- CATEGORIA: CALABRESA ---
+            {
+                number: "44",
+                category: "Calabresa",
+                name: "Calabresa com Queijo",
+                description: "Calabresa fatiada com queijo.",
+                price: 17.00
+            },
+{
+                number: "47",
+                category: "Calabresa",
+                name: "Calabresa com Cheddar",
+                description: "Calabresa fatiada com cheddar.",
+                price: 17.00
+            },
+{
+                number: "48",
+                category: "Calabresa",
+                name: "Calabresa, cebola e Requeijão",
+                description: "Calabresa fatiada, Cebola fatiada e Requeijão.",
+                price: 17.50
+            },
+{
+                number: "49",
+                category: "Calabresa",
+                name: "Baiano",
+                description: "Calabresa fatiada, pimenta calabresa e Requeijão.",
+                price: 16.00
+            },
+{
+                number: "50",
+                category: "Calabresa",
+                name: "Calabria",
+                description: "Calabresa fatiada, Milho, Ovo e Queijo.",
+                price: 18.00
+            },
+{
+                number: "53",
+                category: "Calabresa",
+                name: "Toscana",
+                description: "Calabresa fatiada, Bacon e Queijo.",
+                price: 18.00
+            },
+{
+                number: "54",
+                category: "Calabresa",
+                name: "Calabresa, Ovo, Tomate e Bacon",
+                description: "Calabresa fatiada, Ovo, Tomate e Bacon.",
+                price: 18.00
+            },
+
+
 
             // --- CATEGORIA: FRANGO ---
             {
@@ -736,6 +799,14 @@
                 description: "Frango desfiado, azeitona, ovo e requeijão.",
                 price: 17.00
             },
+{
+                number: "52",
+                category: "Frango",
+                name: "Frango, Calabresa e Queijo",
+                description: "Frango desfiado, Calabresa e Queijo.",
+                price: 17.00
+            },
+
 
             // --- CATEGORIA: QUEIJOS & TRADICIONAIS ---
             {
@@ -927,7 +998,7 @@
                 price: 19.00
             },
             {
-                number: "42",
+                number: "45",
                 category: "Doces",
                 name: "Pastel de Nutella com Banana",
                 description: "Nutella Original com Banana.",
@@ -947,11 +1018,20 @@
                 category: "Bebidas",
                 name: "Coca Cola Lata 350ml",
                 description: "Refrigerante Coca-Cola lata 350ml bem gelada.",
+                price: 5.50,
+                isDrink: true
+            },
+{
+                number: "47",
+                category: "Bebidas",
+                name: "Coca Cola Lata Zero 350ml",
+                description: "Refrigerante Coca-Cola lata Zero 350ml bem gelada.",
                 price: 6.00,
                 isDrink: true
             },
+
             {
-                number: "29",
+                number: "46",
                 category: "Bebidas",
                 name: "Coca Cola 2L",
                 description: "Refrigerante Coca-Cola 2L bem gelada.",
@@ -1628,7 +1708,7 @@
             const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
             const totalPasteisQty = cart.reduce((acc, item) => acc + (item.isDrink ? 0 : item.qty), 0);
             const subtotal = cart.reduce((acc, item) => acc + (item.unitPrice * item.qty), 0);
-            const isFreeDelivery = totalPasteisQty > FREE_DELIVERY_MIN_PASTEIS;
+            const isFreeDelivery = totalPasteisQty >= FREE_DELIVERY_MIN_PASTEIS;
             const currentDeliveryFee = isFreeDelivery ? 0 : DELIVERY_FEE;
             const grandTotal = subtotal + currentDeliveryFee;
             return { totalQty, totalPasteisQty, subtotal, isFreeDelivery, currentDeliveryFee, grandTotal };
