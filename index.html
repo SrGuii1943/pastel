@@ -614,11 +614,11 @@
         const ADDON_UNIT_PRICE = 2.00; // Preço fixo de cada acréscimo (R$ 2,00)
 
         // =========================================================================
-        // 1.0 HELPER DE FOTO DOS ITENS (320x320, nome #<number>.png na mesma pasta)
-        //     Ex.: number "37" -> arquivo "#37.png" (codificado como %2337.png na URL)
+        // 1.0 HELPER DE FOTO DOS ITENS (320x320, nome item-<number>.png na mesma pasta)
+        //     Ex.: number "22" -> arquivo "item-22.png"
         // =========================================================================
         function getItemPhotoSrc(number) {
-            return `%23${number}.png`;
+            return `item-${number}.png`;
         }
 
         function createPhotoBoxHTML(item, extraClass = "") {
