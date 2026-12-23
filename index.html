@@ -121,6 +121,7 @@
         .item-photo-box.has-photo {
             border: 1px solid #e7e5e4;
             background: #ffffff;
+            cursor: zoom-in;
         }
         .item-photo-box img {
             width: 100%;
@@ -144,6 +145,20 @@
             background: rgba(0, 0, 0, 0.25);
         }
 
+        /* Lightbox da foto grande com zoom */
+        #photoLightbox {
+            touch-action: none;
+        }
+        #photoLightboxImg {
+            transform-origin: center center;
+            transition: transform 0.08s ease-out;
+            max-width: 94vw;
+            max-height: 86vh;
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
         @keyframes slideUp {
             from { transform: translateY(100%); opacity: 0.4; }
             to { transform: translateY(0); opacity: 1; }
@@ -162,6 +177,11 @@
     </style>
 </head>
 <body class="artisan-bg min-h-screen pb-32 select-none overflow-hidden">
+
+    <!-- Lightbox de Foto Grande (clica para sair, pinça para zoom) -->
+    <div id="photoLightbox" class="fixed inset-0 z-[120] hidden bg-black/92 backdrop-blur-sm flex items-center justify-center p-4" onclick="handleLightboxClick(event)">
+        <img id="photoLightboxImg" src="" alt="" draggable="false">
+    </div>
 
     <!-- Notificação Toast Flutuante -->
     <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4 w-[92%] max-w-sm">
@@ -365,7 +385,7 @@
 
                 <p id="modalItemDesc" class="text-stone-600 text-sm leading-relaxed">Descrição dos ingredientes.</p>
 
-                <!-- Bloco de Acréscimo de Ingredientes (Aparece apenas para Pastéis) -->
+                <!-- Bloco de Acréscimo de Ingredientes (Aparece apenas para Pastéis Salgados) -->
                 <div id="addonsSection" class="pt-3 border-t border-stone-200">
                     <div class="flex items-center justify-between gap-2 mb-2.5">
                         <div>
@@ -381,6 +401,23 @@
 
                     <div id="addonsGrid" class="grid grid-cols-2 gap-2">
                         <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+                <!-- Bloco Exclusivo de Pastéis Doces: Canela e Açúcar por fora -->
+                <div id="sweetOptionsSection" class="hidden pt-3 border-t border-stone-200">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-800 mb-2">
+                        Passar canela e açúcar por fora.
+                    </h4>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="sweetCinnamonSimBtn" onclick="selectSweetCinnamon('Sim')"
+                            class="py-2.5 px-3 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 text-xs font-bold transition-all">
+                            Sim
+                        </button>
+                        <button type="button" id="sweetCinnamonNaoBtn" onclick="selectSweetCinnamon('Não')"
+                            class="py-2.5 px-3 rounded-xl border-2 border-brand-red bg-red-50/85 text-brand-red text-xs font-extrabold transition-all">
+                            Não
+                        </button>
                     </div>
                 </div>
 
@@ -626,7 +663,7 @@
             const isSpecial = extraClass.includes("item-photo-box-special");
             const placeholderColor = isSpecial ? "text-amber-300/60" : "text-stone-300";
             return `
-                <div class="item-photo-box ${extraClass}">
+                <div class="item-photo-box ${extraClass}" onclick="openPhotoLightbox(event, '${src}', '${item.name.replace(/'/g, "\\'")}')">
                     <img src="${src}" width="320" height="320" alt="${item.name}" loading="lazy"
                         onload="this.parentElement.classList.add('has-photo'); const p=this.nextElementSibling; if(p) p.style.display='none';"
                         onerror="this.style.display='none'; this.parentElement.classList.remove('has-photo'); const p=this.nextElementSibling; if(p) p.style.display='flex';">
@@ -638,6 +675,130 @@
                 </div>
             `;
         }
+
+        // =========================================================================
+        // 1.0B LIGHTBOX DE FOTO GRANDE (PINÇA PARA ZOOM, CLIQUE SIMPLES FECHA)
+        // =========================================================================
+        let lbScale = 1;
+        let lbPanX = 0;
+        let lbPanY = 0;
+        let lbPinchStartDist = 0;
+        let lbPinchStartScale = 1;
+        let lbTouchStartX = 0;
+        let lbTouchStartY = 0;
+        let lbPanStartX = 0;
+        let lbPanStartY = 0;
+        let lbMoved = false;
+        let lbWasPinching = false;
+
+        function applyLightboxTransform() {
+            const img = document.getElementById("photoLightboxImg");
+            if (!img) return;
+            img.style.transform = `translate(${lbPanX}px, ${lbPanY}px) scale(${lbScale})`;
+        }
+
+        function resetLightboxTransform() {
+            lbScale = 1;
+            lbPanX = 0;
+            lbPanY = 0;
+            lbPinchStartDist = 0;
+            lbPinchStartScale = 1;
+            lbMoved = false;
+            lbWasPinching = false;
+            applyLightboxTransform();
+        }
+
+        function openPhotoLightbox(event, src, alt) {
+            const box = event ? event.currentTarget : null;
+            if (!box || !box.classList.contains("has-photo")) return;
+            if (event) event.stopPropagation();
+
+            const lb = document.getElementById("photoLightbox");
+            const img = document.getElementById("photoLightboxImg");
+            resetLightboxTransform();
+            img.src = src;
+            img.alt = alt;
+            lb.classList.remove("hidden");
+        }
+
+        function closePhotoLightbox() {
+            const lb = document.getElementById("photoLightbox");
+            const img = document.getElementById("photoLightboxImg");
+            lb.classList.add("hidden");
+            resetLightboxTransform();
+            img.src = "";
+        }
+
+        function handleLightboxClick(event) {
+            if (lbMoved || lbWasPinching) {
+                lbMoved = false;
+                lbWasPinching = false;
+                return;
+            }
+            closePhotoLightbox();
+        }
+
+        (function initLightboxGestures() {
+            const lb = document.getElementById("photoLightbox");
+            if (!lb) return;
+
+            function getTouchDistance(t1, t2) {
+                const dx = t1.clientX - t2.clientX;
+                const dy = t1.clientY - t2.clientY;
+                return Math.hypot(dx, dy);
+            }
+
+            lb.addEventListener("touchstart", (e) => {
+                if (e.touches.length === 2) {
+                    lbWasPinching = true;
+                    lbMoved = true;
+                    lbPinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
+                    lbPinchStartScale = lbScale;
+                } else if (e.touches.length === 1) {
+                    lbMoved = false;
+                    lbTouchStartX = e.touches[0].clientX;
+                    lbTouchStartY = e.touches[0].clientY;
+                    lbPanStartX = lbPanX;
+                    lbPanStartY = lbPanY;
+                }
+            }, { passive: true });
+
+            lb.addEventListener("touchmove", (e) => {
+                if (e.touches.length === 2) {
+                    e.preventDefault();
+                    const dist = getTouchDistance(e.touches[0], e.touches[1]);
+                    if (lbPinchStartDist > 0) {
+                        lbScale = Math.max(1, Math.min(4, lbPinchStartScale * (dist / lbPinchStartDist)));
+                        if (lbScale === 1) {
+                            lbPanX = 0;
+                            lbPanY = 0;
+                        }
+                        applyLightboxTransform();
+                    }
+                } else if (e.touches.length === 1) {
+                    const dx = e.touches[0].clientX - lbTouchStartX;
+                    const dy = e.touches[0].clientY - lbTouchStartY;
+                    if (Math.hypot(dx, dy) > 8) {
+                        lbMoved = true;
+                    }
+                    if (lbScale > 1) {
+                        e.preventDefault();
+                        lbPanX = lbPanStartX + dx;
+                        lbPanY = lbPanStartY + dy;
+                        applyLightboxTransform();
+                    }
+                }
+            }, { passive: false });
+
+            lb.addEventListener("touchend", (e) => {
+                if (e.touches.length === 0 && lbScale <= 1.02) {
+                    lbScale = 1;
+                    lbPanX = 0;
+                    lbPanY = 0;
+                    applyLightboxTransform();
+                }
+            }, { passive: true });
+        })();
 
         // =========================================================================
         // 1.1 PROMOÇÕES DO DIA (EDITE AQUI - MÁXIMO 4 ITENS)
@@ -1165,6 +1326,7 @@
         let currentModalItem = null;
         let currentModalQty = 1;
         let currentModalAddons = [];
+        let currentModalSweetCinnamon = "Não";
         let currentModalIsPromo = false;
         let selectedIngredients = [];
         let selectedPaymentMethod = "PIX";
@@ -1304,6 +1466,40 @@
             );
         }
 
+        function selectSweetCinnamon(value) {
+            currentModalSweetCinnamon = value;
+            const simBtn = document.getElementById("sweetCinnamonSimBtn");
+            const naoBtn = document.getElementById("sweetCinnamonNaoBtn");
+            if (!simBtn || !naoBtn) return;
+
+            if (value === "Sim") {
+                simBtn.className = "py-2.5 px-3 rounded-xl border-2 border-brand-red bg-red-50/85 text-brand-red text-xs font-extrabold transition-all";
+                naoBtn.className = "py-2.5 px-3 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 text-xs font-bold transition-all";
+            } else {
+                naoBtn.className = "py-2.5 px-3 rounded-xl border-2 border-brand-red bg-red-50/85 text-brand-red text-xs font-extrabold transition-all";
+                simBtn.className = "py-2.5 px-3 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 text-xs font-bold transition-all";
+            }
+        }
+
+        function configureModalExtrasForItem(item) {
+            const addonsSection = document.getElementById("addonsSection");
+            const sweetSection = document.getElementById("sweetOptionsSection");
+
+            if (item.isDrink) {
+                addonsSection.classList.add("hidden");
+                sweetSection.classList.add("hidden");
+            } else if (item.category === "Doces") {
+                addonsSection.classList.add("hidden");
+                sweetSection.classList.remove("hidden");
+                currentModalSweetCinnamon = "Não";
+                selectSweetCinnamon("Não");
+            } else {
+                sweetSection.classList.add("hidden");
+                addonsSection.classList.remove("hidden");
+                updateAddonsUI();
+            }
+        }
+
         function openPromoItemModal(itemId, promoPrice) {
             const baseItem = MENU_ITEMS.find(i => i.id === itemId);
             if (!baseItem) return;
@@ -1330,13 +1526,7 @@
                 ? "Ex: Com gelo e limão, bem gelada..."
                 : "Ex: Tirar azeitona, cortar ao meio, bem recheado...";
 
-            const addonsSection = document.getElementById("addonsSection");
-            if (baseItem.isDrink) {
-                addonsSection.classList.add("hidden");
-            } else {
-                addonsSection.classList.remove("hidden");
-                updateAddonsUI();
-            }
+            configureModalExtrasForItem(baseItem);
 
             updateModalItemTotals();
             document.getElementById("itemModal").classList.remove("hidden");
@@ -1632,14 +1822,7 @@
                 ? "Ex: Com gelo e limão, bem gelada..."
                 : "Ex: Tirar azeitona, cortar ao meio, bem recheado...";
 
-            // Mostra acréscimos apenas para pastéis (oculta para bebidas)
-            const addonsSection = document.getElementById("addonsSection");
-            if (item.isDrink) {
-                addonsSection.classList.add("hidden");
-            } else {
-                addonsSection.classList.remove("hidden");
-                updateAddonsUI();
-            }
+            configureModalExtrasForItem(item);
 
             updateModalItemTotals();
             document.getElementById("itemModal").classList.remove("hidden");
@@ -1649,6 +1832,7 @@
             document.getElementById("itemModal").classList.add("hidden");
             currentModalItem = null;
             currentModalAddons = [];
+            currentModalSweetCinnamon = "Não";
             currentModalIsPromo = false;
         }
 
@@ -1659,6 +1843,9 @@
 
         function getUnitPriceWithAddons() {
             if (!currentModalItem) return 0;
+            if (currentModalItem.isDrink || currentModalItem.category === "Doces") {
+                return currentModalItem.price;
+            }
             const addonsTotalPerUnit = currentModalAddons.length * ADDON_UNIT_PRICE;
             return currentModalItem.price + addonsTotalPerUnit;
         }
@@ -1677,12 +1864,14 @@
             const userObs = document.getElementById("itemObsInput").value.trim();
             const unitFinalPrice = getUnitPriceWithAddons();
 
-            // Monta descrição clara dos acréscimos + observação
+            // Monta descrição clara dos acréscimos / canela e açúcar + observação
             let obsParts = [];
             if (currentModalIsPromo) {
                 obsParts.push("Promoção");
             }
-            if (currentModalAddons.length > 0) {
+            if (currentModalItem.category === "Doces" && !currentModalItem.isDrink) {
+                obsParts.push(`Canela e açúcar por fora: ${currentModalSweetCinnamon}`);
+            } else if (!currentModalItem.isDrink && currentModalAddons.length > 0) {
                 obsParts.push(`Acréscimos (+${formatBRL(ADDON_UNIT_PRICE)} cada): ${currentModalAddons.join(", ")}`);
             }
             if (userObs) {
@@ -2045,6 +2234,7 @@
             currentModalItem = null;
             currentModalQty = 1;
             currentModalAddons = [];
+            currentModalSweetCinnamon = "Não";
             currentModalIsPromo = false;
 
             document.getElementById("customerName").value = "";
