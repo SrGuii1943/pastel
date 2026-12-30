@@ -640,6 +640,48 @@
         </div>
     </div>
 
+    <!-- MODAL 4: Oferta Molho Verde antes de enviar o pedido -->
+    <div id="sauceUpsellModal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-sm bg-white rounded-3xl shadow-2xl border-2 border-brand-gold/60 overflow-hidden animate-slide-up">
+            <div class="bg-gradient-to-r from-brand-redDeep via-brand-red to-[#881313] px-5 py-4 text-white text-center">
+                <h3 class="font-display text-lg font-black leading-snug">
+                    Que tal o melhor Molho para acompanhar seu pastel?
+                </h3>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <div class="flex items-center gap-3.5 bg-brand-cream p-3.5 rounded-2xl border border-stone-200">
+                    <div id="sauceUpsellPhotoBox" class="item-photo-box"></div>
+                    <div class="flex-1 min-w-0">
+                        <span class="text-[10px] font-extrabold bg-stone-100 text-stone-700 px-2 py-0.5 rounded-md border border-stone-200">#61</span>
+                        <h4 id="sauceUpsellName" class="font-display font-black text-base text-stone-900 mt-1 leading-tight">Molho Verde 30ml</h4>
+                        <span id="sauceUpsellPrice" class="font-display font-black text-lg text-brand-red">R$ 1,00</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-stone-50 border border-stone-200 rounded-2xl p-2.5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-stone-700 pl-1">Quantidade</span>
+                    <div class="flex items-center bg-white border border-stone-200 rounded-xl p-0.5">
+                        <button type="button" onclick="changeSauceUpsellQty(-1)" class="w-9 h-9 rounded-lg bg-stone-100 text-stone-800 font-black text-lg flex items-center justify-center active:scale-95">−</button>
+                        <span id="sauceUpsellQty" class="w-9 text-center font-black text-base text-stone-900">1</span>
+                        <button type="button" onclick="changeSauceUpsellQty(1)" class="w-9 h-9 rounded-lg bg-stone-100 text-brand-red font-black text-lg flex items-center justify-center active:scale-95">+</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <button type="button" onclick="confirmAddSauceAndOrder()" class="w-full bg-brand-red hover:bg-brand-redDark active:scale-[0.98] text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-lg shadow-brand-red/25 flex items-center justify-between transition-all">
+                        <span class="text-sm">Adicionar</span>
+                        <span id="sauceUpsellTotalBtn" class="bg-black/25 px-2.5 py-1 rounded-xl text-brand-gold font-display font-black text-sm">R$ 1,00</span>
+                    </button>
+                    <button type="button" onclick="skipSauceAndOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-extrabold py-3 px-4 rounded-2xl text-sm transition-all">
+                        Não, Fazer pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // =========================================================================
         // 1. CONFIGURAÇÕES GERAIS (EDITE AQUI FACILMENTE)
@@ -854,6 +896,7 @@
             "Doces",
             "Bebidas",
             "Porções Batata Palito",
+            "Molhos",
             "Monte Seu Pastel"
         ];
 
@@ -1104,6 +1147,13 @@
                 description: "Queijo, milho, azeitona, ovo e tomate.",
                 price: 16.00
             },
+            {
+                number: "60",
+                category: "Queijos & Tradicionais",
+                name: "Queijo com Orégano",
+                description: "Queijo com orégano.",
+                price: 15.00
+            },
 
             // --- CATEGORIA: GOURMET & LANCHES ---
             {
@@ -1146,6 +1196,20 @@
                 category: "Gourmet & Lanches",
                 name: "Pastel X-Bacon",
                 description: "2 Hambúrgueres, queijo, tomate e bacon.",
+                price: 16.50
+            },
+            {
+                number: "57",
+                category: "Gourmet & Lanches",
+                name: "Pastel X-Calabresa",
+                description: "2 hambúrgueres, calabresa, bacon e queijo.",
+                price: 17.00
+            },
+            {
+                number: "58",
+                category: "Gourmet & Lanches",
+                name: "Pastel X-Frango",
+                description: "2 hambúrgueres, frango desfiado, bacon e queijo.",
                 price: 16.50
             },
 
@@ -1243,6 +1307,13 @@
                 description: "Banana com canela e açúcar.",
                 price: 8.90
             },
+            {
+                number: "59",
+                category: "Doces",
+                name: "Nutella com Morango",
+                description: "Nutella Original com morangos.",
+                price: 19.50
+            },
 
             // --- CATEGORIA: BEBIDAS (use isDrink: true para não contar na promoção de pastéis) ---
             {
@@ -1278,6 +1349,16 @@
                 name: "Batata Palito Grande",
                 description: "Porção de Batata Palito 600g",
                 price: 24.00,
+                isDrink: true
+            },
+
+            // --- CATEGORIA: MOLHOS ---
+            {
+                number: "61",
+                category: "Molhos",
+                name: "Molho Verde 30ml",
+                description: "Nosso molho verde artesanal da casa (30ml).",
+                price: 1.00,
                 isDrink: true
             },
 
@@ -1330,6 +1411,7 @@
         let currentModalIsPromo = false;
         let selectedIngredients = [];
         let selectedPaymentMethod = "PIX";
+        let sauceUpsellQty = 1;
 
         function formatBRL(value) {
             return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -2133,17 +2215,78 @@
             document.body.removeChild(tempInput);
         }
 
+        // =========================================================================
+        // MODAL DE OFERTA: MOLHO VERDE (#61) ANTES DE ENVIAR O PEDIDO
+        // =========================================================================
+        function getSauceItem() {
+            return MENU_ITEMS.find(i => i.number === "61");
+        }
+
+        function openSauceUpsellModal() {
+            const sauce = getSauceItem();
+            if (!sauce) {
+                sendOrderToWhatsApp();
+                return;
+            }
+            sauceUpsellQty = 1;
+            const photoBox = document.getElementById("sauceUpsellPhotoBox");
+            if (photoBox) {
+                photoBox.outerHTML = createPhotoBoxHTML(sauce).replace(
+                    'class="item-photo-box "',
+                    'id="sauceUpsellPhotoBox" class="item-photo-box"'
+                );
+            }
+            document.getElementById("sauceUpsellName").textContent = sauce.name;
+            document.getElementById("sauceUpsellPrice").textContent = formatBRL(sauce.price);
+            updateSauceUpsellUI();
+            document.getElementById("sauceUpsellModal").classList.remove("hidden");
+        }
+
+        function closeSauceUpsellModal() {
+            document.getElementById("sauceUpsellModal").classList.add("hidden");
+        }
+
+        function changeSauceUpsellQty(delta) {
+            sauceUpsellQty = Math.max(1, sauceUpsellQty + delta);
+            updateSauceUpsellUI();
+        }
+
+        function updateSauceUpsellUI() {
+            const sauce = getSauceItem();
+            const price = sauce ? sauce.price : 1.00;
+            document.getElementById("sauceUpsellQty").textContent = sauceUpsellQty;
+            document.getElementById("sauceUpsellTotalBtn").textContent = formatBRL(price * sauceUpsellQty);
+        }
+
+        function confirmAddSauceAndOrder() {
+            const sauce = getSauceItem();
+            if (sauce) {
+                cart.push({
+                    uid: Date.now() + Math.random(),
+                    number: sauce.number,
+                    name: sauce.name,
+                    qty: sauceUpsellQty,
+                    obs: "",
+                    unitPrice: sauce.price,
+                    isDrink: true
+                });
+            }
+            closeSauceUpsellModal();
+            sendOrderToWhatsApp();
+        }
+
+        function skipSauceAndOrder() {
+            closeSauceUpsellModal();
+            sendOrderToWhatsApp();
+        }
+
         function finalizeOrder() {
             const nameInput = document.getElementById("customerName");
             const addressInput = document.getElementById("customerAddress");
-            const refInput = document.getElementById("customerReference");
-            const generalObsInput = document.getElementById("orderGeneralObs");
             const cashChangeInput = document.getElementById("cashChangeInput");
 
             const name = nameInput.value.trim();
             const address = addressInput.value.trim();
-            const reference = refInput.value.trim();
-            const generalObs = generalObsInput.value.trim();
             const cashChange = cashChangeInput.value.trim();
 
             if (!name) {
@@ -2163,6 +2306,22 @@
                 showToast("Por favor, informe o troco para quanto.");
                 return;
             }
+
+            openSauceUpsellModal();
+        }
+
+        function sendOrderToWhatsApp() {
+            const nameInput = document.getElementById("customerName");
+            const addressInput = document.getElementById("customerAddress");
+            const refInput = document.getElementById("customerReference");
+            const generalObsInput = document.getElementById("orderGeneralObs");
+            const cashChangeInput = document.getElementById("cashChangeInput");
+
+            const name = nameInput.value.trim();
+            const address = addressInput.value.trim();
+            const reference = refInput.value.trim();
+            const generalObs = generalObsInput.value.trim();
+            const cashChange = cashChangeInput.value.trim();
 
             const { totalQty, totalPasteisQty, subtotal, isFreeDelivery, currentDeliveryFee, grandTotal } = getCartTotals();
 
@@ -2249,6 +2408,7 @@
             closeCartModal();
             closeItemModal();
             closeCustomModal();
+            closeSauceUpsellModal();
             updateCartUI();
 
             window.scrollTo({ top: 0, behavior: "smooth" });
